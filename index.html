@@ -1171,13 +1171,38 @@
         }
         function sendQuickAdvisor(t) { document.getElementById('advisor-input').value = t; handleAdvisorSubmit(new Event('submit')); }
         function sendQuickDev(t) { document.getElementById('dev-input').value = t; handleDevSubmit(new Event('submit')); }
-        async function handleAdvisorSubmit(e) {
-            e.preventDefault();
-            const q = document.getElementById('advisor-input').value.trim(); if (!q) return;
-            document.getElementById('advisor-input').value = '';
-            appState.advisorMessages.push({ role: 'user', text: q });
-            appState.advisorMessages.push({ role: 'ai', text: 'כדי להפעיל תשובות AI חיות, הגדר מפתח Gemini API תקין בקובץ.' });
-            saveState(); renderChatMessages('advisor');
+        async function handleAdvisorSubmit(e) {e.preventDefault();
+    const q = document.getElementById('advisor-input').value.trim();
+    if (!q) return;
+    document.getElementById('advisor-input').value = '';
+    appState.advisorMessages.push({ role: 'user', text: q });
+    saveState();
+    renderChatMessages('advisor');
+
+    try {
+let apiKey = localStorage.getItem('gemini_api_key');
+if (!apiKey) {
+    apiKey = prompt('הכנס את מפתח ה-Gemini API שלך (יישמר בדפדפן לפעמים הבאות):');
+    if (!apiKey) {
+        appState.advisorMessages.push({ role: 'ai', text: 'לא הוזן מפתח API.' });
+        saveState(); renderChatMessages('advisor'); return;
+    }
+    localStorage.setItem('gemini_api_key', apiKey.trim());
+}        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: `אתה יועץ טיולים למשפחה הישראלית של עידו שמתכננת טיול קרוואן בארה"ב ביולי 2028 (23 יום, בוסטון עד LA ואולימפיאדת LA28). ענה בעברית קצרה ופרקטית לשאלה: ${q}` }] }]
+            })
+        });
+        const data = await res.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'לא התקבלה תשובה מהשרת.';
+        appState.advisorMessages.push({ role: 'ai', text: reply });
+    } catch (err) {
+        appState.advisorMessages.push({ role: 'ai', text: 'שגיאה בתקשורת עם Gemini API. בדוק את המפתח או החיבור לרשת.' });
+    }
+    saveState();
+    renderChatMessages('advisor');
         }
         async function handleDevSubmit(e) {
             e.preventDefault();
