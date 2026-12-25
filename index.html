@@ -4,39 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coast2Coast USA Summer 28 | מרכז הפיקוד לטיול</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Heebo & Assistant -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Heebo', 'Assistant', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Heebo', 'Assistant', 'sans-serif'] },
                     colors: {
-                        navy: {
-                            950: '#060B19',
-                            900: '#0B132B',
-                            800: '#1C2541',
-                            700: '#2A3659',
-                        },
-                        hoops: {
-                            DEFAULT: '#FF6B00',
-                            hover: '#E65C00',
-                            light: '#FF8C38',
-                        },
-                        gold: {
-                            DEFAULT: '#F59E0B',
-                            light: '#FBBF24',
-                        }
+                        navy: { 950: '#060B19', 900: '#0B132B', 800: '#1C2541', 700: '#2A3659' },
+                        hoops: { DEFAULT: '#FF6B00', hover: '#E65C00', light: '#FF8C38' },
+                        gold: { DEFAULT: '#F59E0B', light: '#FBBF24' }
                     }
                 }
             }
@@ -48,26 +30,18 @@
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.2); }
         ::-webkit-scrollbar-thumb { background: #FF6B00; border-radius: 9999px; }
         .glass-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .tab-active {
-            background: linear-gradient(135deg, #FF6B00 0%, #D95300 100%);
-            color: white !important;
-            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 15px rgba(255, 107, 0, 0.3); }
-            50% { box-shadow: 0 0 25px rgba(255, 107, 0, 0.6); }
-        }
+        .tab-active { background: linear-gradient(135deg, #FF6B00 0%, #D95300 100%); color: white !important; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4); }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 15px rgba(255, 107, 0, 0.3); } 50% { box-shadow: 0 0 25px rgba(255, 107, 0, 0.6); } }
         .glow-accent { animation: pulseGlow 3s infinite; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
-    <style id="live-dev-custom-css"></style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
 
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Header & Navigation Bar -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-900/90 glass-card border-b border-slate-200 dark:border-navy-700 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between py-3 gap-3">
@@ -77,664 +51,318 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-l from-hoops via-amber-500 to-orange-400 bg-clip-text text-transparent">
-                                Coast2Coast USA 28
-                            </h1>
-                            <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-bold rounded-full bg-hoops/20 text-hoops border border-hoops/30">
-                                יולי 2028
-                            </span>
+                            <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-l from-hoops via-amber-500 to-orange-400 bg-clip-text text-transparent">Coast2Coast USA 28</h1>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-bold rounded-full bg-hoops/20 text-hoops border border-hoops/30">יולי 2028</span>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            משפחת לוטן • מסע מחוף לחוף ואולימפיאדת LA28
-                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">משפחת לוטן • מסע מחוף לחוף ואולימפיאדת LA28</p>
                     </div>
                 </div>
-
                 <div class="flex items-center gap-2">
-                    <button onclick="toggleCurrency()" id="currency-toggle-btn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-navy-800 hover:bg-hoops hover:text-white transition flex items-center gap-1.5" title="החלף מטבע תצוגה">
-                        <i class="fa-solid fa-coins text-gold"></i>
-                        <span id="currency-label">USD ($)</span>
+                    <button onclick="changeApiKey()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-navy-800 hover:bg-blue-600 hover:text-white transition" title="עדכן מפתח Gemini API">
+                        <i class="fa-solid fa-key text-blue-400"></i> מפתח AI
                     </button>
-                    <button onclick="downloadMutatedHTML()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5" title="הורד קובץ HTML מעודכן">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="hidden md:inline">שמור אפליקציה (HTML)</span>
+                    <button onclick="toggleCurrency()" id="currency-toggle-btn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-navy-800 hover:bg-hoops hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-coins text-gold"></i> <span id="currency-label">USD ($)</span>
                     </button>
-                    <button onclick="exportBackupJSON()" class="p-2 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-300 transition" title="ייצוא גיבוי נתונים JSON">
-                        <i class="fa-solid fa-file-export"></i>
+                    <button onclick="downloadMutatedHTML()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> <span class="hidden md:inline">שמור אפליקציה</span>
                     </button>
                     <button onclick="resetAllData()" class="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition" title="איפוס לברירת מחדל">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
-                    <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-gold hover:scale-105 transition" title="החלף מצב תאורה">
+                    <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-gold hover:scale-105 transition">
                         <i id="theme-icon" class="fa-solid fa-sun"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Navigation Tabs -->
             <nav id="main-nav-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-3 pt-1 no-scrollbar">
-                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn tab-active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-gauge-high"></i> דשבורד ראשי
-                </button>
-                <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-map-location-dot"></i> ימי הטיול ומדינות
-                </button>
-                <button onclick="switchTab('route')" data-tab="route" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-route"></i> מסלול ומעקב נסיעה
-                </button>
-                <button onclick="switchTab('map')" data-tab="map" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-map"></i> מפה אינפוגרפית ואנימציה
-                </button>
-                <button onclick="switchTab('olympics')" data-tab="olympics" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-medal"></i> אולימפיאדת LA28
-                </button>
-                <button onclick="switchTab('logistics')" data-tab="logistics" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-clipboard-check"></i> לוגיסטיקה וצ'ק-ליסט
-                </button>
-                <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2">
-                    <i class="fa-solid fa-wallet"></i> תקציב ועלויות
-                </button>
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn tab-active px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-gauge-high"></i> דשבורד ראשי</button>
+                <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-map-location-dot"></i> ימי הטיול ומדינות</button>
+                <button onclick="switchTab('route')" data-tab="route" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-route"></i> מסלול ומעקב נסיעה</button>
+                <button onclick="switchTab('map')" data-tab="map" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-map"></i> מפה אינפוגרפית ואנימציה</button>
+                <button onclick="switchTab('olympics')" data-tab="olympics" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-medal"></i> אולימפיאדת LA28</button>
+                <button onclick="switchTab('logistics')" data-tab="logistics" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-clipboard-check"></i> לוגיסטיקה</button>
+                <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-navy-800 whitespace-nowrap transition flex items-center gap-2"><i class="fa-solid fa-wallet"></i> תקציב ועלויות</button>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div id="live-dev-custom-panels" class="mb-6 space-y-4"></div>
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="tab-dashboard" class="tab-content space-y-6">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-navy-900 via-navy-800 to-slate-900 text-white p-6 sm:p-8 shadow-2xl border border-navy-700">
-                <div class="absolute -left-10 -bottom-10 opacity-10 text-[180px] text-hoops pointer-events-none">
-                    <i class="fa-solid fa-rv"></i>
-                </div>
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                     <div class="lg:col-span-2 space-y-3">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hoops/20 border border-hoops/40 text-hoops-light text-xs font-bold">
                             <i class="fa-solid fa-star"></i> מסע בר המצווה של נרי • קיץ 2028
                         </div>
-                        <h2 class="text-2xl sm:text-4xl font-black leading-tight">
-                            מהחוף המזרחי ללוס אנג'לס: <span class="text-hoops">חוצים את אמריקה</span> בדרך ללוקה דונצ'יץ' ולאולימפיאדה
+                        <h2 id="dashboard-hero-title" class="text-2xl sm:text-4xl font-black leading-tight">
+                            מהחוף המזרחי ללוס אנג'לס: <span class="text-hoops">חוצים את אמריקה</span>
                         </h2>
-                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                            23 ימים בלתי נשכחים לעידו, נועה, עדן (15) ונרי (13): פתיחה משפחתית בניו יורק ובוסטון, 15 ימים בקרוואן Class C מרווח דרך 12 מדינות ופארקים לאומיים, שני משחקים בטורניר הכדורסל האולימפי ב-Intuit Dome, וסיום מפנק בלאס וגאס.
+                        <p id="dashboard-hero-desc" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            23 ימים בלתי נשכחים לעידו, נועה, עדן ונרי בקרוואן Class C מרווח, כולל אולימפיאדת LA28 ולאס וגאס.
                         </p>
                     </div>
-                    <div class="bg-navy-950/80 border border-navy-700 rounded-2xl p-5 text-center shadow-inner">
-                        <div class="text-xs font-bold uppercase tracking-wider text-gold mb-2">ספירה לאחור ליציאה (יולי 2028)</div>
-                        <div id="countdown-display" class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-navy-800 rounded-xl p-2.5">
-                                <span id="cd-days" class="block text-2xl sm:text-3xl font-black text-white">553</span>
-                                <span class="text-[11px] text-slate-400">ימים</span>
-                            </div>
-                            <div class="bg-navy-800 rounded-xl p-2.5">
-                                <span id="cd-months" class="block text-2xl sm:text-3xl font-black text-hoops">18</span>
-                                <span class="text-[11px] text-slate-400">חודשים</span>
-                            </div>
-                            <div class="bg-navy-800 rounded-xl p-2.5">
-                                <span id="cd-weeks" class="block text-2xl sm:text-3xl font-black text-gold">79</span>
-                                <span class="text-[11px] text-slate-400">שבועות</span>
-                            </div>
-                        </div>
-                        <div class="mt-3 text-xs text-slate-400">
-                            יעד פתיחת טורניר הכדורסל: <span class="text-white font-bold">12 ביולי 2028</span>
+                    <div class="bg-navy-950/80 border border-navy-700 rounded-2xl p-5 text-center">
+                        <div class="text-xs font-bold text-gold mb-2">ספירה לאחור ליציאה (יולי 2028)</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-navy-800 rounded-xl p-2.5"><span id="cd-days" class="block text-2xl font-black">553</span><span class="text-[11px] text-slate-400">ימים</span></div>
+                            <div class="bg-navy-800 rounded-xl p-2.5"><span id="cd-months" class="block text-2xl font-black text-hoops">18</span><span class="text-[11px] text-slate-400">חודשים</span></div>
+                            <div class="bg-navy-800 rounded-xl p-2.5"><span id="cd-weeks" class="block text-2xl font-black text-gold">79</span><span class="text-[11px] text-slate-400">שבועות</span></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Progress Gauges -->
+            <!-- Live KPIs -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">מרחק נסיעה שהושלם</span>
-                        <div class="w-9 h-9 rounded-xl bg-hoops/15 text-hoops flex items-center justify-center"><i class="fa-solid fa-road"></i></div>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="kpi-km-done" class="text-2xl font-black">0</span>
-                        <span class="text-xs text-slate-500">/ <span id="kpi-km-total">0</span> ק"מ</span>
-                    </div>
-                    <div class="text-xs text-slate-400 mt-0.5">(<span id="kpi-mi-done">0</span> מתוך <span id="kpi-mi-total">0</span> מייל)</div>
-                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2.5 rounded-full mt-3 overflow-hidden">
-                        <div id="kpi-km-bar" class="bg-hoops h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
+                    <div class="text-xs font-bold text-slate-400 mb-1">מרחק נסיעה כולל במסלול</div>
+                    <div class="text-2xl font-black"><span id="kpi-km-done">0</span> / <span id="kpi-km-total">0</span> ק"מ</div>
+                    <div class="text-xs text-slate-400">(<span id="kpi-mi-total">0</span> מייל)</div>
+                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2 rounded-full mt-2 overflow-hidden"><div id="kpi-km-bar" class="bg-hoops h-full rounded-full" style="width:0%"></div></div>
                 </div>
-
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">שעות נהיגה שבוצעו</span>
-                        <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-clock"></i></div>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="kpi-hours-done" class="text-2xl font-black">0.0</span>
-                        <span class="text-xs text-slate-500">/ <span id="kpi-hours-total">0</span> שעות נטו</span>
-                    </div>
-                    <div class="text-xs text-slate-400 mt-0.5">מקסימום 6–6.5 שעות נהיגה ביום</div>
-                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2.5 rounded-full mt-3 overflow-hidden">
-                        <div id="kpi-hours-bar" class="bg-blue-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
+                    <div class="text-xs font-bold text-slate-400 mb-1">שעות נהיגה נטו</div>
+                    <div class="text-2xl font-black"><span id="kpi-hours-done">0.0</span> / <span id="kpi-hours-total">0</span> ש'</div>
+                    <div class="text-xs text-slate-400">מקסימום ~6 שעות נהיגה ביום</div>
+                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2 rounded-full mt-2 overflow-hidden"><div id="kpi-hours-bar" class="bg-blue-500 h-full rounded-full" style="width:0%"></div></div>
                 </div>
-
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">מדינות בארה"ב שנכבשו</span>
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-flag-usa"></i></div>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="kpi-states-done" class="text-2xl font-black">0</span>
-                        <span class="text-xs text-slate-500">/ 13 מדינות במסלול</span>
-                    </div>
-                    <div class="text-xs text-slate-400 mt-0.5">סמן ימים בטאב "מסלול" לעדכון חי</div>
-                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2.5 rounded-full mt-3 overflow-hidden">
-                        <div id="kpi-states-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
+                    <div class="text-xs font-bold text-slate-400 mb-1">מדינות בארה"ב במסלול</div>
+                    <div class="text-2xl font-black"><span id="kpi-states-done">0</span> / <span id="kpi-states-total">13</span> מדינות</div>
+                    <div class="text-xs text-slate-400">מתעדכן אוטומטית מהמפה</div>
+                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2 rounded-full mt-2 overflow-hidden"><div id="kpi-states-bar" class="bg-emerald-500 h-full rounded-full" style="width:0%"></div></div>
                 </div>
-
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">תקציב טיול משוער (4 נפשות)</span>
-                        <div class="w-9 h-9 rounded-xl bg-gold/15 text-gold flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></div>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="kpi-budget-total" class="text-2xl font-black text-gold">$26,500</span>
-                    </div>
-                    <div class="text-xs text-slate-400 mt-0.5">שער חליפין מוגדר: <span id="kpi-fx-rate">3.50</span> ₪/$</div>
-                    <div class="mt-3 flex items-center justify-between text-xs">
-                        <span class="text-emerald-500 font-semibold">כולל קרוואן נוח + 2 משחקים</span>
-                        <button onclick="switchTab('budget')" class="text-hoops hover:underline font-bold">פירוט ←</button>
-                    </div>
+                    <div class="text-xs font-bold text-slate-400 mb-1">תקציב טיול מעודכן</div>
+                    <div id="kpi-budget-total" class="text-2xl font-black text-gold">$26,500</div>
+                    <div class="text-xs text-slate-400">דלק וחניונים מחושבים לפי המסלול</div>
                 </div>
             </div>
 
-            <!-- 4 Phases Visual Timeline -->
-            <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-navy-700 shadow-md">
-                <h3 class="text-lg font-black mb-4 flex items-center gap-2"><i class="fa-solid fa-timeline text-hoops"></i> מבנה הטיול וארבעת השלבים (23 ימים)</h3>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border-r-4 border-blue-500">
-                        <div class="text-xs font-bold text-blue-500 mb-1">שלב 1 • ימים 1–4 (4 לילות)</div>
-                        <h4 class="font-bold text-base mb-1">ניו יורק ובוסטון – משפחה</h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">נחיתה בחוף המזרחי, זמן איכות ולינה אצל המשפחה של נועה, סיורים בניו יורק ובבוסטון והתארגנות לוגיסטית.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border-r-4 border-hoops">
-                        <div class="text-xs font-bold text-hoops mb-1">שלב 2 • ימים 5–18 (14 לילות)</div>
-                        <h4 class="font-bold text-base mb-1">המסע הגדול בקרוואן (RV)</h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">איסוף קרוואן Class C בבוסטון, חציית 12 מדינות: שיקגו, סנט לואיס, הרי הרוקי, מואב (Arches), גראנד קניון והחזרה ב-LA.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border-r-4 border-gold">
-                        <div class="text-xs font-bold text-gold mb-1">שלב 3 • ימים 19–21 (3 לילות)</div>
-                        <h4 class="font-bold text-base mb-1">אולימפיאדת LA28 וכדורסל</h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">מעבר ל-SUV שכור ומלון ב-LA. צפייה ב-2 משחקים ב-Intuit Dome (לוקה דונצ'יץ' / נבחרת ארה"ב), אזור הכפר האולימפי וחופים.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border-r-4 border-purple-500">
-                        <div class="text-xs font-bold text-purple-400 mb-1">שלב 4 • ימים 22–23 (2 לילות)</div>
-                        <h4 class="font-bold text-base mb-1">לאס וגאס והמראה הביתה</h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">נסיעה של 4 שעות ללאס וגאס, שני לילות במלון מפנק ב-Strip, ביקור ב-Sphere, החזרת הרכב ב-LAS וטיסה לישראל.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DUAL AI CHAT STUDIO -->
+            <!-- AI Chat Studio -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-lg flex flex-col h-[500px] overflow-hidden">
+                <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-lg flex flex-col h-[460px] overflow-hidden">
                     <div class="p-4 bg-gradient-to-l from-blue-600 to-navy-800 text-white flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg"><i class="fa-solid fa-robot"></i></div>
-                            <div>
-                                <h3 class="font-bold text-sm sm:text-base">תיבת התייעצות חכמה (Gemini Travel Advisor)</h3>
-                                <p class="text-[11px] text-blue-200">מכיר את כל פרטי הטיול, הקרוואן, לוקה דונצ'יץ' והמשפחה</p>
-                            </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-robot ml-1"></i> תיבת התייעצות חכמה (Gemini Advisor)</h3>
+                            <p class="text-[11px] text-blue-200">מכירה את המסלול העדכני והעדפות האוכל שלכם</p>
                         </div>
-                        <button onclick="clearChat('advisor')" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition">נקה שיחה</button>
+                        <button onclick="clearChat('advisor')" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg">נקה</button>
                     </div>
                     <div id="advisor-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50 dark:bg-navy-950/50 text-sm"></div>
-                    <div class="px-3 py-2 bg-slate-100 dark:bg-navy-800/60 border-t border-slate-200 dark:border-navy-700 flex gap-1.5 overflow-x-auto no-scrollbar">
-                        <button onclick="sendQuickAdvisor('מה חשוב לבדוק כשמקבלים קרוואן Class C בבוסטון?')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">בדיקת קרוואן במסירה</button>
-                        <button onclick="sendQuickAdvisor('איך משיגים כרטיסים למשחקים של סלובניה ולוקה דונציץ ב-Intuit Dome?')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">כרטיסים ללוקה דונצ'יץ'</button>
-                        <button onclick="sendQuickAdvisor('תן רעיונות לארוחות קלות בקרוואן בלי חומץ וחרדל')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">אוכל בקרוואן</button>
-                    </div>
                     <form onsubmit="handleAdvisorSubmit(event)" class="p-3 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-700 flex gap-2">
-                        <input type="text" id="advisor-input" placeholder="שאל כל שאלה על הטיול, קרוואנים, מסלול או אולימפיאדה..." class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600 text-sm focus:outline-none focus:border-blue-500">
-                        <button type="submit" id="advisor-send-btn" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition flex items-center gap-1.5"><span>שלח</span> <i class="fa-solid fa-paper-plane"></i></button>
+                        <input type="text" id="advisor-input" placeholder="שאל על המסלול, אוכל, קרוואנים..." class="flex-grow px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600 text-sm">
+                        <button type="submit" id="advisor-send-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">שלח</button>
                     </form>
                 </div>
 
-                <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-lg flex flex-col h-[500px] overflow-hidden">
-                    <div class="p-4 bg-gradient-to-l from-hoops to-amber-700 text-white flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                            <div>
-                                <h3 class="font-bold text-sm sm:text-base">תיבת פיתוח חיה (Live App Studio)</h3>
-                                <p class="text-[11px] text-orange-100">הזן פרומפט לשינוי האפליקציה, הנתונים או העיצוב בזמן אמת!</p>
-                            </div>
+                <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-lg p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-black text-base mb-2 text-hoops"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i> שינויי מסלול מהירים?</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-300 leading-relaxed mb-4">
+                            כדי להוסיף מדינה, להחליף מסלול לצפון/מרכז/דרום ולראות מיד את ההשפעה על <b>תקציב הדלק, החניונים, השעות והק"מ</b> — עבור ללשונית המפה האינפוגרפית.
+                        </p>
+                        <div class="grid grid-cols-1 gap-2 text-xs">
+                            <button onclick="switchTab('map'); loadRoutePreset('north');" class="p-3 rounded-xl bg-slate-100 dark:bg-navy-800 hover:border-hoops border border-transparent text-right font-bold transition">
+                                🧭 בדוק חלופת מסלול צפוני (ילוסטון, מונטנה, סיאטל)
+                            </button>
+                            <button onclick="switchTab('map'); loadRoutePreset('center');" class="p-3 rounded-xl bg-slate-100 dark:bg-navy-800 hover:border-hoops border border-transparent text-right font-bold transition">
+                                🏔️ בדוק מסלול מרכזי קלאסי (שיקגו, רוקי, מואב, גראנד קניון)
+                            </button>
+                            <button onclick="switchTab('map'); loadRoutePreset('south');" class="p-3 rounded-xl bg-slate-100 dark:bg-navy-800 hover:border-hoops border border-transparent text-right font-bold transition">
+                                🤠 בדוק מסלול דרומי (נאשוויל, ממפיס, דאלאס, סנטה פה)
+                            </button>
                         </div>
-                        <button onclick="clearChat('dev')" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition">נקה יומן</button>
                     </div>
-                    <div id="dev-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50 dark:bg-navy-950/50 text-sm"></div>
-                    <div class="px-3 py-2 bg-slate-100 dark:bg-navy-800/60 border-t border-slate-200 dark:border-navy-700 flex gap-1.5 overflow-x-auto no-scrollbar">
-                        <button onclick="sendQuickDev('הוסף כרטיסיית רשימת ציוד חכמה לקרוואן במסך הראשי')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">+ הוסף רשימת ציוד</button>
-                        <button onclick="sendQuickDev('עדכן את שער הדולר בתקציב ל-3.35 ש״ח')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">שנה שער דולר ל-3.35</button>
-                        <button onclick="sendQuickDev('הוסף פאנל משפטי מוטיבציה של לוקה דונציץ וקובי בראיינט')" class="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white dark:bg-navy-800 border border-slate-300 dark:border-navy-600 hover:border-hoops transition">+ פאנל ציטוטי NBA</button>
-                    </div>
-                    <form onsubmit="handleDevSubmit(event)" class="p-3 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-700 flex gap-2">
-                        <input type="text" id="dev-input" placeholder="תאר שינוי באפליקציה..." class="flex-grow px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600 text-sm focus:outline-none focus:border-hoops">
-                        <button type="submit" id="dev-send-btn" class="px-4 py-2.5 rounded-xl bg-hoops hover:bg-hoops-hover text-white font-bold text-sm transition flex items-center gap-1.5"><span>בצע שינוי</span> <i class="fa-solid fa-code"></i></button>
-                    </form>
+                    <button onclick="switchTab('map')" class="mt-4 w-full py-2.5 rounded-xl bg-hoops hover:bg-hoops-hover text-white font-bold text-sm transition">
+                        פתח את המפה האינפוגרפית וארגז החול ←
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TAB 2: ITINERARY & STATES ==================== -->
+        <!-- ==================== TAB 2: ITINERARY ==================== -->
         <section id="tab-itinerary" class="tab-content hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md">
-                <div>
-                    <h2 class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-hoops"></i> פירוט ימי הטיול המלא ואנציקלופדיית המדינות</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">כל 23 ימי המסע + תעודת זהות מלאה לכל מדינה.</p>
-                </div>
-                <select id="itinerary-phase-filter" onchange="renderItinerary()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600 text-xs font-bold">
-                    <option value="all">כל 23 ימי הטיול</option>
-                    <option value="phase1">שלב 1: ניו יורק ובוסטון (ימים 1–4)</option>
-                    <option value="phase2">שלב 2: מסע הקרוואן (ימים 5–18)</option>
-                    <option value="phase3">שלב 3: LA28 אולימפיאדה (ימים 19–21)</option>
-                    <option value="phase4">שלב 4: לאס וגאס וחזרה (ימים 22–23)</option>
-                </select>
-            </div>
             <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md">
-                <h3 class="text-sm font-black mb-3 flex items-center gap-2 text-gold"><i class="fa-solid fa-flag-usa"></i> תעודות זהות: 13 המדינות במסלול שלנו</h3>
+                <h2 class="text-xl font-black mb-3"><i class="fa-solid fa-flag-usa text-gold ml-1"></i> מדינות במסלול העדכני</h2>
                 <div id="states-pills-container" class="flex flex-wrap gap-2 mb-4"></div>
                 <div id="state-detail-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-navy-600"></div>
             </div>
-            <div id="itinerary-days-container" class="space-y-4"></div>
+            <div id="itinerary-days-container" class="space-y-3"></div>
         </section>
 
-        <!-- ==================== TAB 3: ROUTE & PROGRESS TRACKER ==================== -->
-        <section id="tab-route" class="tab-content hidden space-y-6">
-            <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-route text-hoops"></i> מעקב מסלול נהיגה ופארקים (RV & Car)</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">סמן וי (V) על כל יום נסיעה שהושלם לעדכון הדשבורד.</p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2 bg-slate-100 dark:bg-navy-800 p-2.5 rounded-2xl border border-slate-300 dark:border-navy-600">
-                        <input type="text" id="route-ai-prompt" placeholder="בקש שינוי מסלול (לדוגמה: הוסף ברייס קניון)..." class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 text-xs sm:w-64 focus:outline-none">
-                        <button onclick="optimizeRouteWithAI()" id="route-ai-btn" class="px-3.5 py-2 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-bold whitespace-nowrap transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> עדכן מסלול לפי המלצה
-                        </button>
-                    </div>
+        <!-- ==================== TAB 3: ROUTE ==================== -->
+        <section id="tab-route" class="tab-content hidden space-y-4">
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-navy-700 flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-black"><i class="fa-solid fa-route text-hoops ml-1"></i> מעקב מקטעי הנהיגה</h2>
+                    <p class="text-xs text-slate-400">סמן V על מקטע שהושלם כדי לעדכן את הדשבורד</p>
                 </div>
+                <button onclick="switchTab('map')" class="px-4 py-2 rounded-xl bg-hoops text-white text-xs font-bold">ערוך מסלול במפה</button>
             </div>
             <div id="route-legs-container" class="space-y-3"></div>
         </section>
 
-        <!-- ==================== TAB 4: INFOGRAPHIC US MAP & SANDBOX ==================== -->
+        <!-- ==================== TAB 4: INFOGRAPHIC MAP & ROUTE BUILDER ==================== -->
         <section id="tab-map" class="tab-content hidden space-y-5">
-            <!-- Top Telemetry HUD Bar -->
+            <!-- Top Telemetry HUD -->
             <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-navy-700 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h2 class="text-lg sm:text-xl font-black flex items-center gap-2">
-                        <i class="fa-solid fa-rv text-hoops"></i> סימולציה אינפוגרפית של המסלול על מפת ארה"ב
-                        <span id="sandbox-badge" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold">
-                            מצב ניסוי (טיוטה)
+                        <i class="fa-solid fa-rv text-hoops"></i> סימולציית המסלול על מפה אינפוגרפית
+                        <span id="sandbox-badge" class="hidden px-2.5 py-0.5 text-[11px] rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold">
+                            טיוטת ניסוי פתוחה (לא עודכן עדיין)
                         </span>
                     </h2>
                     <div class="flex items-center gap-2">
-                        <button onclick="toggleMapAnimation()" id="map-play-btn" class="px-4 py-2 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
+                        <button onclick="toggleMapAnimation()" id="map-play-btn" class="px-4 py-2 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-bold flex items-center gap-1.5">
                             <i class="fa-solid fa-play"></i> <span>הפעל אנימציה</span>
                         </button>
-                        <button onclick="resetMapAnimation()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-xs font-bold transition" title="אפס להתחלה">
-                            <i class="fa-solid fa-rotate-right"></i>
-                        </button>
+                        <button onclick="resetMapAnimation()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold"><i class="fa-solid fa-rotate-right"></i></button>
                         <select id="map-speed" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600 text-xs font-bold">
-                            <option value="1">מהירות ×1</option>
-                            <option value="2" selected>מהירות ×2</option>
-                            <option value="4">מהירות ×4</option>
+                            <option value="1">×1</option><option value="2" selected>×2</option><option value="4">×4</option>
                         </select>
                     </div>
                 </div>
-
-                <!-- 6 Telemetry Boxes -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center">
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">המדינה</span>
-                        <span id="hud-state" class="text-sm sm:text-base font-black text-hoops">—</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">העיר</span>
-                        <span id="hud-city" class="text-sm sm:text-base font-black text-slate-800 dark:text-white truncate block">—</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">מרחק מהנקודה האחרונה</span>
-                        <span id="hud-leg-km" class="text-sm sm:text-base font-black text-blue-400">0 ק"מ</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">מרחק מנקודת היציאה</span>
-                        <span id="hud-total-km" class="text-sm sm:text-base font-black text-emerald-400">0 ק"מ</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">שעות מהנקודה האחרונה</span>
-                        <span id="hud-leg-hrs" class="text-sm sm:text-base font-black text-purple-400">0.0 ש'</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700">
-                        <span class="block text-[10px] text-slate-400 font-bold">סה"כ שעות מהיציאה</span>
-                        <span id="hud-total-hrs" class="text-sm sm:text-base font-black text-gold">0.0 ש'</span>
-                    </div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">המדינה</span><span id="hud-state" class="text-sm font-black text-hoops">—</span></div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">העיר</span><span id="hud-city" class="text-sm font-black truncate block">—</span></div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">מרחק מהאחרונה</span><span id="hud-leg-km" class="text-sm font-black text-blue-400">0 ק"מ</span></div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">מרחק מהיציאה</span><span id="hud-total-km" class="text-sm font-black text-emerald-400">0 ק"מ</span></div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">שעות מהאחרונה</span><span id="hud-leg-hrs" class="text-sm font-black text-purple-400">0.0 ש'</span></div>
+                    <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950/70 border border-slate-200 dark:border-navy-700"><span class="block text-[10px] text-slate-400 font-bold">סה"כ שעות</span><span id="hud-total-hrs" class="text-sm font-black text-gold">0.0 ש'</span></div>
                 </div>
             </div>
 
-            <!-- Infographic US Tile Map (Offline SVG) -->
+            <!-- Tile Map -->
             <div class="bg-navy-950 rounded-3xl border border-navy-700 shadow-2xl overflow-hidden p-3 sm:p-5">
-                <svg id="us-infographic-map" class="w-full h-auto max-h-[540px]" viewBox="0 0 1000 620"></svg>
-                <div class="mt-4 px-2 flex flex-wrap items-center justify-center gap-1.5" id="map-stops-pills"></div>
+                <svg id="us-infographic-map" class="w-full h-auto max-h-[520px]" viewBox="0 0 1000 620"></svg>
+                <div class="mt-3 px-2 flex flex-wrap items-center justify-center gap-1.5" id="map-stops-pills"></div>
             </div>
 
-            <!-- Sandbox for Route Experimentation -->
-            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-lg space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-navy-700 pb-3">
+            <!-- Impact Preview Banner (Visible when draftDirty is true!) -->
+            <div id="impact-preview-box" class="hidden rounded-2xl p-5 bg-gradient-to-l from-amber-900/50 via-navy-900 to-navy-900 border-2 border-amber-500/70 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-base sm:text-lg font-black flex items-center gap-2 text-amber-500">
-                            <i class="fa-solid fa-flask"></i> ארגז חול לניסויים ועדכון מסלול
+                        <h3 class="text-base sm:text-lg font-black text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced"></i> השוואת משמעויות: מסלול חדש מול הנוכחי
                         </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">
-                            הוסף תחנה או הסר מקטע כדי לראות את השינוי מיידית על המפה האינפוגרפית. רק לחיצה על "אשר ועדכן מסלול ראשי" תשמור את השינויים בטיול.
-                        </p>
+                        <p class="text-xs text-slate-300">בדוק את ההשפעה על הזמנים, הק"מ והתקציב לפני שאתה מאשר עדכון לכל האפליקציה.</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="discardDraftRoute()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-red-500 hover:text-white text-xs font-bold transition">בטל שינויים</button>
-                        <button onclick="commitDraftRoute()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
-                            <i class="fa-solid fa-check"></i> אשר ועדכן מסלול ראשי
+                        <button onclick="discardDraftRoute()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-red-600 text-white text-xs font-bold transition">בטל טיוטה</button>
+                        <button onclick="confirmCommitRoute()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-check-double"></i> אישור – עדכן את כל האפליקציה
+                        </button>
+                    </div>
+                </div>
+                <div id="impact-metrics-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+            </div>
+
+            <!-- Route Builder & Sandbox -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-navy-700 pb-3">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-hoops flex items-center gap-2">
+                            <i class="fa-solid fa-flask"></i> בונה מסלול חכם (הוספה / החלפה / כיוון חדש)
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadRoutePreset('north')" class="px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600 hover:text-white text-xs font-bold transition">מסלול צפוני</button>
+                        <button onclick="loadRoutePreset('center')" class="px-3 py-1.5 rounded-xl bg-hoops/20 text-hoops border border-hoops/30 hover:bg-hoops hover:text-white text-xs font-bold transition">מסלול מרכזי</button>
+                        <button onclick="loadRoutePreset('south')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500 hover:text-navy-950 text-xs font-bold transition">מסלול דרומי</button>
+                        <button onclick="optimizeDraftOrder()" class="px-3 py-1.5 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30 hover:bg-purple-600 hover:text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-bolt"></i> סדר אוטומטית ביעילות (מזרח→מערב)
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-slate-50 dark:bg-navy-800/60 p-3 rounded-2xl border border-slate-200 dark:border-navy-700">
-                    <select id="sandbox-city-preset" class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-bold">
-                        <option value="">בחר תחנה פופולרית לניסוי...</option>
-                        <option value="Nashville, TN|TN">Nashville, TN (טנסי)</option>
-                        <option value="Memphis, TN|TN">Memphis, TN (טנסי)</option>
-                        <option value="New Orleans, LA|LA">New Orleans, LA (לואיזיאנה)</option>
-                        <option value="Dallas, TX|TX">Dallas, TX (טקסס / לוקה)</option>
-                        <option value="Austin, TX|TX">Austin, TX (טקסס)</option>
-                        <option value="Santa Fe, NM|NM">Santa Fe, NM (ניו מקסיקו)</option>
-                        <option value="Salt Lake City, UT|UT">Salt Lake City, UT (יוטה)</option>
-                        <option value="Yellowstone NP, WY|WY">Yellowstone NP, WY (ויומינג)</option>
-                        <option value="San Francisco, CA|CA">San Francisco, CA (קליפורניה)</option>
-                        <option value="Miami, FL|FL">Miami, FL (פלורידה)</option>
-                        <option value="Atlanta, GA|GA">Atlanta, GA (ג'ורג'יה)</option>
-                        <option value="Seattle, WA|WA">Seattle, WA (וושינגטון)</option>
-                    </select>
-                    <input type="text" id="sandbox-custom-name" placeholder="או עיר מותאמת (לדוגמה: Sedona, AZ)" class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs">
-                    <select id="sandbox-insert-pos" class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-bold">
-                        <option value="end">הוסף בסוף המסלול</option>
-                    </select>
-                    <input type="number" id="sandbox-km" placeholder="ק״מ מהקודמת (אופציונלי)" class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs">
-                    <button onclick="addSandboxStop()" class="px-3 py-2 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-plus"></i> הוסף לניסוי על המפה
-                    </button>
+                <!-- Controls: Add or Replace State -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-navy-700 space-y-2">
+                        <div class="text-xs font-black text-emerald-400">1. הוסף מדינה / תחנה למסלול</div>
+                        <div class="flex gap-2">
+                            <select id="sandbox-add-state" class="flex-grow px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-bold"></select>
+                            <button onclick="addStateToDraft()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap">+ הוסף</button>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-navy-700 space-y-2">
+                        <div class="text-xs font-black text-blue-400">2. החלף מדינה קיימת במדינה אחרת</div>
+                        <div class="flex gap-2">
+                            <select id="sandbox-replace-from" class="w-1/2 px-2 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-bold"></select>
+                            <select id="sandbox-replace-to" class="w-1/2 px-2 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-bold"></select>
+                            <button onclick="replaceStateInDraft()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold whitespace-nowrap">החלף</button>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Draft Stops Cards -->
                 <div id="sandbox-legs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs max-h-60 overflow-y-auto pr-1"></div>
             </div>
         </section>
 
-        <!-- ==================== TAB 5: OLYMPICS LA28 HUB ==================== -->
-        <section id="tab-olympics" class="tab-content hidden space-y-6">
+        <!-- ==================== TAB 5: OLYMPICS ==================== -->
+        <section id="tab-olympics" class="tab-content hidden space-y-4">
             <div class="rounded-3xl bg-gradient-to-l from-amber-600 via-hoops to-navy-900 text-white p-6 sm:p-8 shadow-xl">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">14–30 ביולי 2028 • Los Angeles</span>
-                        <h2 class="text-2xl sm:text-3xl font-black mt-2">אולימפיאדת LA28: טורניר הכדורסל והמשלחת הישראלית</h2>
-                        <p class="text-sm text-orange-100 mt-1 max-w-2xl">כל המשחקים ב-Intuit Dome (אולמה החדש של ה-LA Clippers באינגלווד), מעקב אחרי לוקה דונצ'יץ' (סלובניה) ונבחרת ארה"ב.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="https://la28.org" target="_blank" class="px-4 py-2.5 rounded-xl bg-white text-navy-950 font-black text-xs hover:bg-slate-100 transition flex items-center gap-1.5">אתר LA28 הרשמי</a>
-                        <a href="https://www.intuitdome.com" target="_blank" class="px-4 py-2.5 rounded-xl bg-navy-950/70 border border-white/30 text-white font-bold text-xs hover:bg-navy-950 transition flex items-center gap-1.5">אולם Intuit Dome</a>
-                    </div>
-                </div>
+                <h2 class="text-2xl font-black">אולימפיאדת LA28 – טורניר הכדורסל ב-Intuit Dome</h2>
+                <p class="text-sm text-orange-100 mt-2">14–30 ביולי 2028 • שני משחקים של סלובניה (לוקה דונצ'יץ') / נבחרת ארה"ב.</p>
             </div>
         </section>
 
         <!-- ==================== TAB 6: LOGISTICS ==================== -->
-        <section id="tab-logistics" class="tab-content hidden space-y-6">
-            <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-hoops"></i> ציר זמן לוגיסטי וצ'ק-ליסט הזמנות (2026–2028)</h2>
-                </div>
-                <div class="bg-slate-100 dark:bg-navy-800 px-4 py-2.5 rounded-xl text-center">
-                    <span class="text-xs text-slate-500 block">משימות שהושלמו</span>
-                    <span id="logistics-progress-text" class="text-lg font-black text-emerald-500">0 / 0</span>
-                </div>
+        <section id="tab-logistics" class="tab-content hidden space-y-4">
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200 dark:border-navy-700 flex justify-between items-center">
+                <h2 class="text-xl font-black">צ'ק-ליסט לוגיסטי והזמנות</h2>
+                <span id="logistics-progress-text" class="text-lg font-black text-emerald-500">0 / 0</span>
             </div>
-            <div id="logistics-container" class="space-y-4"></div>
+            <div id="logistics-container" class="space-y-3"></div>
         </section>
 
         <!-- ==================== TAB 7: BUDGET ==================== -->
-        <section id="tab-budget" class="tab-content hidden space-y-6">
+        <section id="tab-budget" class="tab-content hidden space-y-5">
             <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-xl font-black flex items-center gap-2"><i class="fa-solid fa-wallet text-hoops"></i> תכנון תקציב ועלויות מפורט</h2>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="applyBudgetPreset('smart')" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600/15 text-blue-500 hover:bg-blue-600 hover:text-white transition">תרחיש מחושב (~$22.5K)</button>
-                        <button onclick="applyBudgetPreset('comfort')" class="px-3 py-2 rounded-xl text-xs font-bold bg-hoops/15 text-hoops hover:bg-hoops hover:text-white transition">תרחיש קרוואן נוח (~$26.5K)</button>
-                        <button onclick="applyBudgetPreset('premium')" class="px-3 py-2 rounded-xl text-xs font-bold bg-gold/15 text-gold hover:bg-gold hover:text-navy-950 transition">תרחיש פרימיום (~$29.7K)</button>
-                        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-navy-800 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-navy-600">
-                            <label for="fx-input" class="text-xs font-bold">שער $:</label>
-                            <input type="number" id="fx-input" step="0.05" value="3.50" onchange="updateExchangeRate(this.value)" class="w-16 bg-transparent text-xs font-black text-hoops focus:outline-none">
-                            <span class="text-xs">₪</span>
-                        </div>
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <h2 class="text-xl font-black">תכנון תקציב ועלויות (מסונכרן עם המסלול!)</h2>
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-navy-800 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-navy-600">
+                        <label class="text-xs font-bold">שער $:</label>
+                        <input type="number" id="fx-input" step="0.05" value="3.50" onchange="updateExchangeRate(this.value)" class="w-16 bg-transparent text-xs font-black text-hoops">
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-                    <div class="p-4 rounded-2xl bg-gradient-to-l from-navy-800 to-navy-900 text-white border border-navy-700">
-                        <div class="text-xs text-slate-400">סה"כ עלות כוללת בדולרים</div>
-                        <div id="budget-grand-usd" class="text-3xl font-black text-gold mt-1">$26,500</div>
-                        <div class="text-xs text-slate-400 mt-1">ממוצע ליום למשפחה: <span id="budget-daily-usd" class="text-white font-bold">$1,152</span></div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-gradient-to-l from-navy-800 to-navy-900 text-white border border-navy-700">
-                        <div class="text-xs text-slate-400">סה"כ בשקלים (לפי שער <span id="budget-fx-display">3.50</span>)</div>
-                        <div id="budget-grand-ils" class="text-3xl font-black text-emerald-400 mt-1">92,750 ₪</div>
-                        <div class="text-xs text-slate-400 mt-1">חיסכון חודשי נדרש (19 חודשים): <span id="budget-monthly-save" class="text-white font-bold">4,882 ₪</span></div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/60 border border-slate-200 dark:border-navy-700 flex flex-col justify-center">
-                        <div class="text-xs font-bold mb-2">התפלגות תקציב לפי קטגוריות</div>
-                        <div id="budget-visual-bar" class="w-full h-4 rounded-full overflow-hidden flex bg-slate-200 dark:bg-navy-900"></div>
-                        <div id="budget-legend" class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[10px] text-slate-500 dark:text-slate-300"></div>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-navy-800 text-white"><div class="text-xs text-slate-400">סה"כ בדולרים</div><div id="budget-grand-usd" class="text-3xl font-black text-gold">$0</div></div>
+                    <div class="p-4 rounded-2xl bg-navy-800 text-white"><div class="text-xs text-slate-400">סה"כ בשקלים</div><div id="budget-grand-ils" class="text-3xl font-black text-emerald-400">0 ₪</div></div>
                 </div>
             </div>
-            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 shadow-md overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-right text-sm">
-                        <thead class="bg-slate-100 dark:bg-navy-800 text-xs text-slate-500 dark:text-slate-300">
-                            <tr>
-                                <th class="p-4">קטגוריה</th>
-                                <th class="p-4">סעיף הוצאה ופירוט</th>
-                                <th class="p-4">חישוב / הערות</th>
-                                <th class="p-4">עלות בדולרים ($)</th>
-                                <th class="p-4">עלות בשקלים (₪)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="budget-table-body" class="divide-y divide-slate-200 dark:divide-navy-800 text-xs sm:text-sm"></tbody>
-                    </table>
-                </div>
-                <div class="p-4 bg-slate-50 dark:bg-navy-800/50 border-t border-slate-200 dark:border-navy-700 flex justify-between items-center">
-                    <button onclick="addCustomBudgetItem()" class="px-4 py-2 rounded-xl bg-hoops/15 text-hoops hover:bg-hoops hover:text-white text-xs font-bold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus"></i> הוסף סעיף הוצאה חדש
-                    </button>
-                </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-navy-700 overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead class="bg-slate-100 dark:bg-navy-800 text-xs text-slate-400">
+                        <tr><th class="p-3">קטגוריה</th><th class="p-3">סעיף</th><th class="p-3">חישוב</th><th class="p-3">דולר ($)</th><th class="p-3">שקל (₪)</th></tr>
+                    </thead>
+                    <tbody id="budget-table-body" class="divide-y divide-slate-200 dark:divide-navy-800 text-xs sm:text-sm"></tbody>
+                </table>
             </div>
         </section>
     </main>
 
-    <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-800 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
-            Coast2Coast USA Summer 28 • משפחת לוטן
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-amber-500/60 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto"><i class="fa-solid fa-route"></i></div>
+            <h3 class="text-xl font-black text-white">האם לעדכן למסלול החדש?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">אישור יעדכן אוטומטית את כל האפליקציה: מסלול הנסיעה, הדשבורד הראשי, ימי הטיול, המדינות, וסעיפי הדלק והחניונים בתקציב.</p>
+            <div class="flex gap-2 justify-center pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">ביטול</button>
+                <button onclick="commitDraftRoute()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">אישור ועדכון מלא</button>
+            </div>
         </div>
-    </footer>
-
-    <script id="live-dev-custom-js"></script>
+    </div>
 
     <script>
-        // ==================== DEFAULT STATE ====================
-        const DEFAULT_STATE = {
-            theme: 'dark',
-            currency: 'USD',
-            exchangeRate: 3.50,
-            selectedStateCode: 'UT',
-            customCSS: '',
-            customJS: '',
-            customPanelsHTML: '',
-            advisorMessages: [{ role: 'ai', text: 'היי עידו! במה אוכל לעזור בתכנון הטיול?' }],
-            devMessages: [{ role: 'ai', text: 'ברוכים הבאים לתיבת הפיתוח החיה! בקש שינוי ואבצע אותו מיידית.' }],
-            statesData: {
-                NY: { name: 'ניו יורק (New York)', area: '141,300 קמ"ר', pop: '19.6 מיליון', politics: 'דמוקרטית (Blue State)', governor: 'קאתי הוקול', capital: 'אלבני', highlight: 'נחיתה ב-NYC + חציית אזור אגמי האצבעות.' },
-                MA: { name: 'מסצ\'וסטס (Massachusetts)', area: '27,336 קמ"ר', pop: '7.0 מיליון', politics: 'דמוקרטית (Blue State)', governor: 'מאורה הילי', capital: 'בוסטון', highlight: 'ביקור משפחתי בבוסטון ואיסוף הקרוואן.' },
-                PA: { name: 'פנסילבניה (Pennsylvania)', area: '119,280 קמ"ר', pop: '13.0 מיליון', politics: 'מתנדנדת (Swing)', governor: 'ג\'וש שפירו', capital: 'האריסברג', highlight: 'חציית הרצועה לאורך חופי אגם אירי.' },
-                OH: { name: 'אוהיו (Ohio)', area: '116,096 קמ"ר', pop: '11.8 מיליון', politics: 'רפובליקנית (Red State)', governor: 'מייק דה-וויין', capital: 'קולומבוס', highlight: 'סנדוסקי ואגם אירי.' },
-                IN: { name: 'אינדיאנה (Indiana)', area: '94,326 קמ"ר', pop: '6.8 מיליון', politics: 'רפובליקנית (Red State)', governor: 'מייק בראון', capital: 'אינדיאנפוליס', highlight: 'מדינת הכדורסל בדרך לשיקגו.' },
-                IL: { name: 'אילינוי (Illinois)', area: '149,995 קמ"ר', pop: '12.6 מיליון', politics: 'דמוקרטית (Blue State)', governor: 'ג\'יי.בי. פריצקר', capital: 'ספרינגפילד', highlight: 'שיקגו! פסל מייקל ג\'ורדן ותחילת Route 66.' },
-                MO: { name: 'מיזורי (Missouri)', area: '180,540 קמ"ר', pop: '6.2 מיליון', politics: 'רפובליקנית (Red State)', governor: 'מייק קיהו', capital: 'ג\'פרסון סיטי', highlight: 'סנט לואיס ושער הקשת הענק.' },
-                KS: { name: 'קנזס (Kansas)', area: '213,100 קמ"ר', pop: '2.9 מיליון', politics: 'רפובליקנית (Red State)', governor: 'לורה קלי', capital: 'טופיקה', highlight: 'חציית המישורים הגדולים על I-70.' },
-                CO: { name: 'קולורדו (Colorado)', area: '269,837 קמ"ר', pop: '5.9 מיליון', politics: 'דמוקרטית (Blue State)', governor: 'ג\'ארד פוליס', capital: 'דנבר', highlight: 'הרי הרוקי וקניון גלנווד.' },
-                UT: { name: 'יוטה (Utah)', area: '219,882 קמ"ר', pop: '3.4 מיליון', politics: 'רפובליקנית (Red State)', governor: 'ספנסר קוקס', capital: 'סולט לייק סיטי', highlight: 'מואב ופארק Arches.' },
-                AZ: { name: 'אריזונה (Arizona)', area: '295,234 קמ"ר', pop: '7.4 מיליון', politics: 'מתנדנדת (Swing)', governor: 'קייטי הובס', capital: 'פיניקס', highlight: 'הגראנד קניון ו-Route 66.' },
-                CA: { name: 'קליפורניה (California)', area: '423,970 קמ"ר', pop: '39.0 מיליון', politics: 'דמוקרטית (Blue State)', governor: 'גאווין ניוסום', capital: 'סקרמנטו', highlight: 'מדבר מוהאבי, LA ואולימפיאדת LA28!' },
-                NV: { name: 'נבדה (Nevada)', area: '286,380 קמ"ר', pop: '3.2 מיליון', politics: 'מתנדנדת (Swing)', governor: 'ג\'ו לומברדו', capital: 'קרסון סיטי', highlight: 'לאס וגאס והמראה מ-LAS.' }
-            },
-            itineraryDays: [
-                { day: 1, phase: 'phase1', title: 'נחיתה בניו יורק והתאקלמות', state: 'NY', attractions: 'טיימס סקוור, סנטרל פארק, Top of the Rock', history: 'סיור במידטאון וברודוויי', food: 'בייגל ניו יורקי ופיצה', shopping: 'NBA Store NYC', link: 'https://maps.google.com/?q=NBA+Store+New+York' },
-                { day: 5, phase: 'phase2', title: 'איסוף הקרוואן בבוסטון ויציאה לאגמי האצבעות', state: 'NY', attractions: 'קבלת ה-RV בבוסטון, Finger Lakes', history: 'תעלת אירי', food: 'בישול ראשון בקרוואן', shopping: 'Walmart', link: 'https://koa.com/campgrounds/watkins-glen/' },
-                { day: 8, phase: 'phase2', title: 'יום שלם בשיקגו: מייקל ג\'ורדן ו-Route 66', state: 'IL', attractions: 'The Bean, פסל מייקל ג\'ורדן ב-United Center', history: 'שלט ההתחלה של Route 66', food: 'המבורגרים בפארק גרנט', shopping: 'Nike Chicago', link: 'https://maps.google.com/?q=United+Center+Chicago' },
-                { day: 13, phase: 'phase2', title: 'פארק לאומי Arches', state: 'UT', attractions: 'Delicate Arch, Windows', history: 'גיאולוגיה של המדבר האדום', food: 'פיקניק בשמורה', shopping: 'מרכז המבקרים', link: 'https://www.nps.gov/arch/' },
-                { day: 19, phase: 'phase3', title: 'אולימפיאדת LA28 – משחק כדורסל ראשון!', state: 'CA', attractions: 'Intuit Dome, UCLA', history: 'היסטוריה אולימפית', food: 'ווסטווד', shopping: 'LA28 Store', link: 'https://www.intuitdome.com' },
-                { day: 22, phase: 'phase4', title: 'לאס וגאס: ה-Sphere וה-Strip', state: 'NV', attractions: 'Sphere, Bellagio', history: 'Fremont Street', food: 'בופה בוגאס', shopping: 'Premium Outlets', link: 'https://www.thesphere.com' }
-            ],
-            routeLegs: [
-                { id: 'leg-5', day: 5, from: 'Boston, MA', to: 'Watkins Glen, NY', states: ['MA', 'NY'], km: 530, mi: 330, hours: 5.5, bestTime: 'יציאה ב-10:30 לעקוף את הפקקים', park: 'Watkins Glen KOA', parkLink: 'https://koa.com/campgrounds/watkins-glen/', completed: false },
-                { id: 'leg-6', day: 6, from: 'Watkins Glen, NY', to: 'Sandusky, OH', states: ['NY', 'PA', 'OH'], km: 560, mi: 348, hours: 5.5, bestTime: '08:30 על כביש I-90 W', park: 'Sandusky KOA', parkLink: 'https://koa.com/campgrounds/sandusky/', completed: false },
-                { id: 'leg-7', day: 7, from: 'Sandusky, OH', to: 'Chicago, IL', states: ['OH', 'IN', 'IL'], km: 475, mi: 295, hours: 4.5, bestTime: '09:30 בבוקר', park: 'Chicago Northwest KOA', parkLink: 'https://koa.com/campgrounds/chicago-northwest/', completed: false },
-                { id: 'leg-9', day: 9, from: 'Chicago, IL', to: 'St. Louis, MO', states: ['IL', 'MO'], km: 480, mi: 298, hours: 4.5, bestTime: '08:30 על כביש I-55 S', park: 'St. Louis West KOA', parkLink: 'https://koa.com/campgrounds/st-louis-west/', completed: false },
-                { id: 'leg-10', day: 10, from: 'St. Louis, MO', to: 'Salina, KS', states: ['MO', 'KS'], km: 685, mi: 425, hours: 6.0, bestTime: '07:30 בבוקר על I-70 W', park: 'Salina KOA', parkLink: 'https://koa.com/campgrounds/salina/', completed: false },
-                { id: 'leg-11', day: 11, from: 'Salina, KS', to: 'Denver, CO', states: ['KS', 'CO'], km: 690, mi: 430, hours: 6.0, bestTime: '08:00 – מרוויחים שעה', park: 'Denver West KOA', parkLink: 'https://koa.com/campgrounds/denver-west/', completed: false },
-                { id: 'leg-12', day: 12, from: 'Denver, CO', to: 'Moab, UT', states: ['CO', 'UT'], km: 570, mi: 354, hours: 5.5, bestTime: '08:00 מעברי הרים באור יום', park: 'Moab KOA', parkLink: 'https://koa.com/campgrounds/moab/', completed: false },
-                { id: 'leg-14', day: 14, from: 'Moab, UT', to: 'Grand Canyon, AZ', states: ['UT', 'AZ'], km: 530, mi: 330, hours: 5.5, bestTime: '08:00 כולל מוניומנט ואלי', park: 'Mather Campground', parkLink: 'https://www.recreation.gov', completed: false },
-                { id: 'leg-15', day: 15, from: 'Grand Canyon, AZ', to: 'Barstow, CA', states: ['AZ', 'CA'], km: 610, mi: 380, hours: 6.0, bestTime: '08:30 דרך Route 66', park: 'Barstow KOA', parkLink: 'https://koa.com/campgrounds/barstow/', completed: false },
-                { id: 'leg-18', day: 18, from: 'Barstow, CA', to: 'Los Angeles, CA', states: ['CA'], km: 185, mi: 115, hours: 2.5, bestTime: '07:00 להגיע לפני 10:30', park: 'החזרת RV', parkLink: 'https://www.cruiseamerica.com', completed: false },
-                { id: 'leg-21', day: 21, from: 'Los Angeles, CA', to: 'Las Vegas, NV', states: ['CA', 'NV'], km: 435, mi: 270, hours: 4.0, bestTime: '10:00 נגד הפקקים', park: 'מלון ב-Strip', parkLink: 'https://www.booking.com', completed: false }
-            ],
-            logisticsChecklist: [
-                { id: 'log-1', timeframe: 'עכשיו (נובמבר–דצמבר 2026)', task: 'הרשמה לפורטל הרשמי של LA28 ולניוזלטר כרטיסים', cost: '$0', link: 'https://la28.org', linkText: 'LA28.org', done: true },
-                { id: 'log-2', timeframe: 'ינואר 2027', task: 'מעקב אחר מכירת כרטיסים לכדורסל (Intuit Dome)', cost: '$3,400', link: 'https://la28.org', linkText: 'מכירת כרטיסים', done: false },
-                { id: 'log-3', timeframe: 'יולי 2027', task: 'הזמנת קרוואן Class C לכיוון אחד BOS -> LA', cost: '$5,300', link: 'https://www.roadbearrv.com', linkText: 'Road Bear', done: false },
-                { id: 'log-4', timeframe: 'אוגוסט 2027', task: 'הזמנת טיסות Multi-City + לינה ב-LA', cost: '$7,500', link: 'https://www.google.com/travel/flights', linkText: 'Flights', done: false }
-            ],
-            budgetItems: [
-                { id: 'b-1', category: 'טיסות וביטוחים', name: 'טיסות בינלאומיות Multi-City', notes: '4 כרטיסים', usd: 6000, color: '#3B82F6' },
-                { id: 'b-2', category: 'טיסות וביטוחים', name: 'ESTA וביטוח נסיעות', notes: '23 ימים', usd: 750, color: '#3B82F6' },
-                { id: 'b-3', category: 'קרוואן ונסיעה', name: 'השכרת RV Class C (14 לילות)', notes: 'כולל One-Way', usd: 5300, color: '#FF6B00' },
-                { id: 'b-4', category: 'קרוואן ונסיעה', name: 'דלק לקרוואן', notes: '~3,250 מייל', usd: 1470, color: '#FF6B00' },
-                { id: 'b-5', category: 'קרוואן ונסיעה', name: 'חניוני RV מוסדרים', notes: '14 לילות', usd: 1150, color: '#FF6B00' },
-                { id: 'b-6', category: 'לינה ורכב (מערב)', name: 'השכרת SUV + מלונות LA ווגאס', notes: '5 לילות', usd: 2630, color: '#8B5CF6' },
-                { id: 'b-9', category: 'אולימפיאדה ואטרקציות', name: 'כרטיסים ל-2 משחקי כדורסל + פארקים', notes: 'Intuit Dome + Sphere', usd: 4350, color: '#F59E0B' },
-                { id: 'b-11', category: 'אוכל וכלכלה', name: 'אוכל, סופרמרקטים ומסעדות', notes: '23 ימים', usd: 2750, color: '#10B981' },
-                { id: 'b-12', category: 'שונות וחירום', name: 'eSIM, כביסות ובלתי צפוי', notes: 'מרווח ביטחון', usd: 2100, color: '#64748B' }
-            ]
-        };
-
-        let appState = loadState();
-        function loadState() {
-            try {
-                const saved = localStorage.getItem('coast2coast_2028_state_v1');
-                if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        }
-        function saveState() {
-            try { localStorage.setItem('coast2coast_2028_state_v1', JSON.stringify(appState)); } catch (e) {}
-        }
-
-        // ==================== UI & NAVIGATION ====================
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tabId}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('tab-active');
-                btn.classList.add('text-slate-600', 'dark:text-slate-300');
-                if (btn.dataset.tab === tabId) {
-                    btn.classList.add('tab-active');
-                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
-                }
-            });
-
-            if (tabId === 'map') {
-                renderInfographicMap();
-                renderSandboxUI();
-                updateMapHUD(currentStopIndex);
-            }
-        }
-
-        function toggleTheme() {
-            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-            applyTheme(); saveState();
-        }
-        function applyTheme() {
-            document.documentElement.classList.toggle('dark', appState.theme === 'dark');
-            document.getElementById('theme-icon').className = appState.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-        function toggleCurrency() {
-            appState.currency = appState.currency === 'USD' ? 'ILS' : 'USD';
-            document.getElementById('currency-label').textContent = appState.currency === 'USD' ? 'USD ($)' : 'ILS (₪)';
-            updateAllKPIs(); renderBudget(); saveState();
-        }
-        function formatMoney(usd) {
-            return appState.currency === 'USD' ? '$' + Math.round(usd).toLocaleString() : Math.round(usd * appState.exchangeRate).toLocaleString() + ' ₪';
-        }
-        function showToast(msg, type = 'success') {
-            const c = document.getElementById('toast-container');
-            const t = document.createElement('div');
-            t.className = `${type === 'success' ? 'bg-emerald-600' : 'bg-blue-600'} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300`;
-            t.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
-            c.appendChild(t);
-            setTimeout(() => { t.classList.add('opacity-0'); setTimeout(() => t.remove(), 300); }, 3000);
-        }
-
-        function updateCountdown() {
-            const diff = Math.max(0, new Date('2028-07-01T08:00:00') - new Date());
-            const days = Math.floor(diff / 86400000);
-            document.getElementById('cd-days').textContent = days;
-            document.getElementById('cd-weeks').textContent = Math.floor(days / 7);
-            document.getElementById('cd-months').textContent = Math.floor(days / 30.44);
-        }
-
-        function updateAllKPIs() {
-            let tKm = 0, dKm = 0, tMi = 0, dMi = 0, tHr = 0, dHr = 0;
-            const dStates = new Set();
-            appState.routeLegs.forEach(l => {
-                tKm += Number(l.km) || 0; tMi += Number(l.mi) || 0; tHr += Number(l.hours) || 0;
-                if (l.completed) {
-                    dKm += Number(l.km) || 0; dMi += Number(l.mi) || 0; dHr += Number(l.hours) || 0;
-                    (l.states || []).forEach(s => dStates.add(s));
-                }
-            });
-            document.getElementById('kpi-km-done').textContent = dKm.toLocaleString();
-            document.getElementById('kpi-km-total').textContent = tKm.toLocaleString();
-            document.getElementById('kpi-mi-done').textContent = dMi.toLocaleString();
-            document.getElementById('kpi-mi-total').textContent = tMi.toLocaleString();
-            document.getElementById('kpi-km-bar').style.width = `${tKm ? Math.min(100, Math.round(dKm / tKm * 100)) : 0}%`;
-            document.getElementById('kpi-hours-done').textContent = dHr.toFixed(1);
-            document.getElementById('kpi-hours-total').textContent = tHr.toFixed(1);
-            document.getElementById('kpi-hours-bar').style.width = `${tHr ? Math.min(100, Math.round(dHr / tHr * 100)) : 0}%`;
-            document.getElementById('kpi-states-done').textContent = dStates.size;
-            document.getElementById('kpi-states-bar').style.width = `${Math.min(100, Math.round(dStates.size / 13 * 100))}%`;
-            const totalUsd = appState.budgetItems.reduce((s, i) => s + (Number(i.usd) || 0), 0);
-            document.getElementById('kpi-budget-total').textContent = formatMoney(totalUsd);
-            document.getElementById('kpi-fx-rate').textContent = Number(appState.exchangeRate).toFixed(2);
-        }
-
-        // ==================== INFOGRAPHIC US TILE MAP & ANIMATION ====================
-        // Proportional Tile Grid layout of the 48 contiguous US states (row, col)
+        // ==================== CATALOG OF US STATES ====================
         const US_TILES = {
             WA:[0,0], MT:[0,1], ND:[0,2], MN:[0,3], WI:[0,4], MI:[0,6], NY:[0,8], VT:[0,9], ME:[0,10],
             OR:[1,0], ID:[1,1], SD:[1,2], IA:[1,3], IL:[1,4], IN:[1,5], OH:[1,6], PA:[1,7], MA:[1,9], NH:[1,10],
@@ -744,220 +372,418 @@
             TX:[5,3], FL:[5,7]
         };
 
-        const TILE_W = 80, TILE_H = 74, GAP = 7, OFFSET_X = 35, OFFSET_Y = 65;
+        const STATE_HUBS = {
+            MA: { city: 'Boston, MA', name: 'מסצ\'וסטס', highlight: 'בוסטון ואיסוף הקרוואן' },
+            NY: { city: 'Watkins Glen, NY', name: 'ניו יורק', highlight: 'ניו יורק ואגמי האצבעות' },
+            PA: { city: 'Pittsburgh, PA', name: 'פנסילבניה', highlight: 'אגם אירי ומסדרון פנסילבניה' },
+            OH: { city: 'Sandusky, OH', name: 'אוהיו', highlight: 'סנדוסקי ואגם אירי' },
+            IN: { city: 'Indianapolis, IN', name: 'אינדיאנה', highlight: 'מדינת הכדורסל' },
+            IL: { city: 'Chicago, IL', name: 'אילינוי', highlight: 'שיקגו, מייקל ג\'ורדן ו-Route 66' },
+            MO: { city: 'St. Louis, MO', name: 'מיזורי', highlight: 'סנט לואיס ושער הקשת' },
+            KS: { city: 'Salina, KS', name: 'קנזס', highlight: 'חציית המישורים הגדולים' },
+            CO: { city: 'Denver, CO', name: 'קולורדו', highlight: 'הרי הרוקי וקניון גלנווד' },
+            UT: { city: 'Moab, UT', name: 'יוטה', highlight: 'מואב ופארק לאומי Arches' },
+            AZ: { city: 'Grand Canyon, AZ', name: 'אריזונה', highlight: 'הגראנד קניון' },
+            CA: { city: 'Los Angeles, CA', name: 'קליפורניה', highlight: 'אולימפיאדת LA28 ב-Intuit Dome' },
+            NV: { city: 'Las Vegas, NV', name: 'נבדה', highlight: 'לאס וגאס וה-Sphere' },
+            TN: { city: 'Nashville, TN', name: 'טנסי', highlight: 'נאשוויל, ממפיס ומוזיקת קאנטרי' },
+            TX: { city: 'Dallas, TX', name: 'טקסס', highlight: 'דאלאס (לוקה!) ו-BBQ טקסני' },
+            NM: { city: 'Santa Fe, NM', name: 'ניו מקסיקו', highlight: 'סנטה פה ומדבר הדרום-מערב' },
+            LA: { city: 'New Orleans, LA', name: 'לואיזיאנה', highlight: 'ניו אורלינס ומוזיקת ג\'אז' },
+            WY: { city: 'Yellowstone NP, WY', name: 'ויומינג', highlight: 'פארק לאומי ילוסטון וגייזרים' },
+            SD: { city: 'Rapid City, SD', name: 'דרום דקוטה', highlight: 'הר ראשמור והגבעות השחורות' },
+            MT: { city: 'Bozeman, MT', name: 'מונטנה', highlight: 'נופי הרים פראיים' },
+            ID: { city: 'Boise, ID', name: 'איידהו', highlight: 'איידהו והרי הצפון' },
+            WA: { city: 'Seattle, WA', name: 'וושינגטון', highlight: 'סיאטל והחוף הצפון-מערבי' },
+            OR: { city: 'Portland, OR', name: 'אורגון', highlight: 'פורטלנד וקו החוף של אורגון' },
+            VA: { city: 'Shenandoah, VA', name: 'וירג\'יניה', highlight: 'שננדואה והרי הבלו רידג\'' },
+            NC: { city: 'Charlotte, NC', name: 'צפון קרוליינה', highlight: 'שארלוט והרי הסמוקי' },
+            GA: { city: 'Atlanta, GA', name: 'ג\'ורג\'יה', highlight: 'אטלנטה' },
+            FL: { city: 'Miami, FL', name: 'פלורידה', highlight: 'מיאמי' },
+            MN: { city: 'Minneapolis, MN', name: 'מינסוטה', highlight: 'מיניאפוליס ואגמים' },
+            WI: { city: 'Madison, WI', name: 'ויסקונסין', highlight: 'מדיסון' },
+            OK: { city: 'Oklahoma City, OK', name: 'אוקלהומה', highlight: 'אוקלהומה סיטי ו-Route 66' }
+        };
 
-        function getTileCenter(stateCode) {
-            const rc = US_TILES[stateCode] || [3, 4];
-            return [
-                OFFSET_X + rc[1] * (TILE_W + GAP) + TILE_W / 2,
-                OFFSET_Y + rc[0] * (TILE_H + GAP) + TILE_H / 2
-            ];
+        const ROUTE_PRESETS = {
+            center: ['MA', 'NY', 'OH', 'IL', 'MO', 'KS', 'CO', 'UT', 'AZ', 'CA', 'NV'],
+            north:  ['MA', 'NY', 'OH', 'IL', 'MN', 'SD', 'WY', 'MT', 'WA', 'OR', 'CA', 'NV'],
+            south:  ['MA', 'VA', 'NC', 'TN', 'LA', 'TX', 'NM', 'AZ', 'CA', 'NV']
+        };
+
+        const TILE_W = 80, TILE_H = 74, GAP = 7, OFFSET_X = 35, OFFSET_Y = 65;
+        function getTileCenter(code) {
+            const rc = US_TILES[code] || [3, 4];
+            return [OFFSET_X + rc[1] * (TILE_W + GAP) + TILE_W / 2, OFFSET_Y + rc[0] * (TILE_H + GAP) + TILE_H / 2];
+        }
+        function estLegFromTiles(s1, s2) {
+            const [r1, c1] = US_TILES[s1] || [2, 5], [r2, c2] = US_TILES[s2] || [2, 5];
+            const dist = Math.hypot(r2 - r1, c2 - c1);
+            const km = Math.max(180, Math.round(dist * 460));
+            return { km, mi: Math.round(km * 0.621), hours: Math.round((km / 92) * 10) / 10 };
+        }
+        function buildLegsFromStates(statesArr) {
+            const legs = [];
+            let day = 5;
+            for (let i = 0; i < statesArr.length - 1; i++) {
+                const s1 = statesArr[i], s2 = statesArr[i + 1];
+                const est = estLegFromTiles(s1, s2);
+                legs.push({
+                    id: `leg-${i}-${s1}-${s2}`,
+                    day,
+                    from: STATE_HUBS[s1]?.city || s1,
+                    to: STATE_HUBS[s2]?.city || s2,
+                    states: [s1, s2],
+                    km: est.km, mi: est.mi, hours: est.hours,
+                    park: `${s2} KOA / חניון RV`,
+                    completed: false
+                });
+                day += (est.km > 650 ? 2 : 1);
+            }
+            return legs;
         }
 
-        let draftLegs = null;
-        let draftDirty = false;
-        let currentStopIndex = 0;
-        let segProgress = 0;
-        let mapAnimating = false;
-        let mapAnimFrame = null;
+        const DEFAULT_STATE = {
+            theme: 'dark',
+            currency: 'USD',
+            exchangeRate: 3.50,
+            routeName: 'מסלול מרכזי קלאסי',
+            routeStates: [...ROUTE_PRESETS.center],
+            routeLegs: buildLegsFromStates(ROUTE_PRESETS.center),
+            selectedStateCode: 'UT',
+            advisorMessages: [{ role: 'ai', text: 'היי עידו! אני מכיר את המסלול העדכני שלכם ואת העדפות האוכל. במה אוכל לעזור?' }],
+            logisticsChecklist: [
+                { id: 'l1', timeframe: 'עכשיו (2026)', task: 'הרשמה לפורטל הרשמי של LA28', done: true },
+                { id: 'l2', timeframe: 'ינואר 2027', task: 'מעקב כרטיסים לכדורסל ב-Intuit Dome', done: false },
+                { id: 'l3', timeframe: 'יולי 2027', task: 'הזמנת קרוואן Class C מבוסטון ל-LA', done: false },
+                { id: 'l4', timeframe: 'אוגוסט 2027', task: 'הזמנת טיסות Multi-City + מלונות', done: false }
+            ],
+            budgetItems: [
+                { id: 'b-flights', category: 'טיסות וביטוחים', name: 'טיסות Multi-City + ביטוחים', notes: '4 נפשות', usd: 6750 },
+                { id: 'b-rv', category: 'קרוואן ונסיעה', name: 'השכרת RV Class C (One-Way)', notes: '14 לילות בסיס', usd: 5300 },
+                { id: 'b-fuel', category: 'קרוואן ונסיעה', name: 'דלק לקרוואן (אוטומטי)', notes: 'מחושב לפי ק"מ במסלול', usd: 1470 },
+                { id: 'b-parks', category: 'קרוואן ונסיעה', name: 'חניוני RV מוסדרים (אוטומטי)', notes: 'מחושב לפי לילות/מקטעים', usd: 1150 },
+                { id: 'b-hotels', category: 'מערב', name: 'SUV שכור + מלונות LA ווגאס', notes: '5 לילות', usd: 2630 },
+                { id: 'b-la28', category: 'אולימפיאדה', name: '2 משחקי כדורסל + אטרקציות', notes: 'Intuit Dome + Sphere', usd: 4350 },
+                { id: 'b-food', category: 'כלכלה', name: 'אוכל, סופרים ומסעדות', notes: '23 ימים', usd: 2750 },
+                { id: 'b-misc', category: 'שונות', name: 'בלתי צפוי ו-eSIM', notes: 'מרווח ביטחון', usd: 2100 }
+            ]
+        };
 
-        function getDraftLegs() {
-            if (!draftLegs) draftLegs = JSON.parse(JSON.stringify(appState.routeLegs));
-            return draftLegs;
+        let appState = loadState();
+        function loadState() {
+            try {
+                const s = localStorage.getItem('coast2coast_2028_v2');
+                if (s) return { ...DEFAULT_STATE, ...JSON.parse(s) };
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+        function saveState() { try { localStorage.setItem('coast2coast_2028_v2', JSON.stringify(appState)); } catch (e) {} }
+
+        function calcRouteTotals(legs) {
+            const km = legs.reduce((a, l) => a + (Number(l.km) || 0), 0);
+            const mi = Math.round(km * 0.621);
+            const hrs = Math.round(legs.reduce((a, l) => a + (Number(l.hours) || 0), 0) * 10) / 10;
+            const fuelUsd = Math.round(km * 0.30);     // ~$0.30/km for Class C RV
+            const parksUsd = Math.max(4, legs.length) * 95; // ~$95/night RV park
+            return { km, mi, hrs, fuelUsd, parksUsd, stops: legs.length + 1 };
+        }
+
+        // ==================== NAVIGATION & UI ====================
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${id}`)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('tab-active');
+                if (b.dataset.tab === id) b.classList.add('tab-active');
+            });
+            if (id === 'map') { initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI(); updateMapHUD(currentStopIndex); }
+        }
+        function toggleTheme() { appState.theme = appState.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); }
+        function applyTheme() { document.documentElement.classList.toggle('dark', appState.theme === 'dark'); }
+        function toggleCurrency() {
+            appState.currency = appState.currency === 'USD' ? 'ILS' : 'USD';
+            document.getElementById('currency-label').textContent = appState.currency === 'USD' ? 'USD ($)' : 'ILS (₪)';
+            updateAllKPIs(); renderBudget(); saveState();
+        }
+        function formatMoney(usd) { return appState.currency === 'USD' ? '$' + Math.round(usd).toLocaleString() : Math.round(usd * appState.exchangeRate).toLocaleString() + ' ₪'; }
+        function showToast(msg, ok = true) {
+            const c = document.getElementById('toast-container');
+            const d = document.createElement('div');
+            d.className = `${ok ? 'bg-emerald-600' : 'bg-blue-600'} text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold`;
+            d.textContent = msg; c.appendChild(d);
+            setTimeout(() => d.remove(), 3000);
+        }
+
+        function updateAllKPIs() {
+            const tot = calcRouteTotals(appState.routeLegs);
+            const dKm = appState.routeLegs.filter(l => l.completed).reduce((a, l) => a + l.km, 0);
+            const dHr = appState.routeLegs.filter(l => l.completed).reduce((a, l) => a + l.hours, 0);
+            const dSt = new Set(); appState.routeLegs.filter(l => l.completed).forEach(l => l.states.forEach(s => dSt.add(s)));
+
+            document.getElementById('kpi-km-done').textContent = dKm.toLocaleString();
+            document.getElementById('kpi-km-total').textContent = tot.km.toLocaleString();
+            document.getElementById('kpi-mi-total').textContent = tot.mi.toLocaleString();
+            document.getElementById('kpi-km-bar').style.width = `${tot.km ? Math.round(dKm / tot.km * 100) : 0}%`;
+
+            document.getElementById('kpi-hours-done').textContent = dHr.toFixed(1);
+            document.getElementById('kpi-hours-total').textContent = tot.hrs.toFixed(1);
+            document.getElementById('kpi-hours-bar').style.width = `${tot.hrs ? Math.round(dHr / tot.hrs * 100) : 0}%`;
+
+            document.getElementById('kpi-states-done').textContent = dSt.size;
+            document.getElementById('kpi-states-total').textContent = appState.routeStates.length;
+            document.getElementById('kpi-states-bar').style.width = `${Math.round(dSt.size / Math.max(1, appState.routeStates.length) * 100)}%`;
+
+            const totalUsd = appState.budgetItems.reduce((a, i) => a + (Number(i.usd) || 0), 0);
+            document.getElementById('kpi-budget-total').textContent = formatMoney(totalUsd);
+            document.getElementById('dashboard-hero-desc').textContent = `23 ימים במסלול "${appState.routeName}": ${appState.routeStates.length} מדינות, ${tot.km.toLocaleString()} ק"מ, ${tot.hrs} שעות נהיגה + אולימפיאדת LA28 ולאס וגאס.`;
+        }
+
+        // ==================== SANDBOX & MAP ====================
+        let draftStates = null;
+        let draftName = null;
+        let draftDirty = false;
+        let currentStopIndex = 0, segProgress = 0, mapAnimating = false, mapAnimFrame = null;
+
+        function getDraftStates() {
+            if (!draftStates) draftStates = [...appState.routeStates];
+            return draftStates;
+        }
+        function getDraftLegs() { return buildLegsFromStates(getDraftStates()); }
+
+        function initSandboxDropdowns() {
+            const addSel = document.getElementById('sandbox-add-state');
+            const toSel = document.getElementById('sandbox-replace-to');
+            const fromSel = document.getElementById('sandbox-replace-from');
+            addSel.innerHTML = ''; toSel.innerHTML = '';
+            Object.entries(STATE_HUBS).forEach(([c, info]) => {
+                const o1 = new Option(`${c} - ${info.name} (${info.city.split(',')[0]})`, c);
+                addSel.add(o1);
+                toSel.add(o1.cloneNode(true));
+            });
+            fromSel.innerHTML = '';
+            getDraftStates().forEach(c => {
+                fromSel.add(new Option(`${c} - ${STATE_HUBS[c]?.name || c}`, c));
+            });
+        }
+
+        function loadRoutePreset(key) {
+            draftStates = [...ROUTE_PRESETS[key]];
+            draftName = key === 'north' ? 'מסלול צפוני' : key === 'south' ? 'מסלול דרומי' : 'מסלול מרכזי קלאסי';
+            draftDirty = true;
+            currentStopIndex = 0; segProgress = 0;
+            initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI(); updateMapHUD(0);
+        }
+
+        function addStateToDraft() {
+            const code = document.getElementById('sandbox-add-state').value;
+            const st = getDraftStates();
+            if (st.includes(code)) { showToast('המדינה כבר נמצאת במסלול!', false); return; }
+            st.splice(Math.max(1, st.length - 1), 0, code);
+            draftName = 'מסלול מותאם אישית';
+            draftDirty = true;
+            initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI();
+        }
+
+        function replaceStateInDraft() {
+            const from = document.getElementById('sandbox-replace-from').value;
+            const to = document.getElementById('sandbox-replace-to').value;
+            const st = getDraftStates();
+            const idx = st.indexOf(from);
+            if (idx === -1) return;
+            st[idx] = to;
+            draftName = 'מסלול מותאם אישית';
+            draftDirty = true;
+            initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI();
+        }
+
+        function removeStateFromDraft(idx) {
+            const st = getDraftStates();
+            if (st.length <= 2) return;
+            st.splice(idx, 1);
+            draftName = 'מסלול מותאם אישית';
+            draftDirty = true;
+            initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI();
+        }
+
+        function optimizeDraftOrder() {
+            const st = getDraftStates();
+            if (st.length <= 2) return;
+            const start = st[0], end = st[st.length - 1];
+            const mid = st.slice(1, -1).sort((a, b) => (US_TILES[b]?.[1] || 0) - (US_TILES[a]?.[1] || 0)); // East -> West
+            draftStates = [start, ...mid, end];
+            draftDirty = true;
+            renderInfographicMap(); renderSandboxUI();
+            showToast('המסלול סודר אוטומטית ממזרח למערב!');
+        }
+
+        function renderSandboxUI() {
+            document.getElementById('sandbox-badge').classList.toggle('hidden', !draftDirty);
+            document.getElementById('impact-preview-box').classList.toggle('hidden', !draftDirty);
+
+            const list = document.getElementById('sandbox-legs-list');
+            list.innerHTML = '';
+            const legs = getDraftLegs();
+            legs.forEach((l, i) => {
+                list.innerHTML += `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 flex items-center justify-between gap-2">
+                    <div class="truncate"><span class="font-black text-hoops">${i + 1}.</span> <b>${l.states[0]}</b> → <b class="text-white">${l.states[1]}</b><span class="block text-[10px] text-slate-400">${l.km} ק"מ • ${l.hours} ש'</span></div>
+                    <button onclick="removeStateFromDraft(${i + 1})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500 hover:text-white"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                </div>`;
+            });
+
+            if (draftDirty) {
+                const cur = calcRouteTotals(appState.routeLegs);
+                const nw = calcRouteTotals(legs);
+                const diff = (val, unit) => `${val > 0 ? '+' : ''}${val.toLocaleString()} ${unit}`;
+                const grid = document.getElementById('impact-metrics-grid');
+                grid.innerHTML = `
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">סה"כ ק"מ</span><b class="text-sm text-white">${nw.km.toLocaleString()}</b><span class="block text-[10px] ${nw.km - cur.km > 0 ? 'text-amber-400' : 'text-emerald-400'}">${diff(nw.km - cur.km, 'ק"מ')}</span></div>
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">שעות נהיגה</span><b class="text-sm text-white">${nw.hrs} ש'</b><span class="block text-[10px] ${nw.hrs - cur.hrs > 0 ? 'text-amber-400' : 'text-emerald-400'}">${diff(Math.round((nw.hrs - cur.hrs) * 10) / 10, 'ש\'')}</span></div>
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">דלק משוער</span><b class="text-sm text-white">$${nw.fuelUsd.toLocaleString()}</b><span class="block text-[10px] ${nw.fuelUsd - cur.fuelUsd > 0 ? 'text-amber-400' : 'text-emerald-400'}">${diff(nw.fuelUsd - cur.fuelUsd, '$')}</span></div>
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">חניוני RV</span><b class="text-sm text-white">$${nw.parksUsd.toLocaleString()}</b><span class="block text-[10px] ${nw.parksUsd - cur.parksUsd > 0 ? 'text-amber-400' : 'text-emerald-400'}">${diff(nw.parksUsd - cur.parksUsd, '$')}</span></div>
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">מדינות במסלול</span><b class="text-sm text-white">${getDraftStates().length}</b><span class="block text-[10px] text-blue-400">מעודכן</span></div>
+                    <div class="p-2.5 rounded-xl bg-navy-950/70 border border-navy-700"><span class="text-slate-400 block text-[10px]">טיסות ו-LA28</span><b class="text-sm text-emerald-400">ללא שינוי</b><span class="block text-[10px] text-slate-400">נחיתה מזרח / חזרה LA-LAS</span></div>
+                `;
+            }
+        }
+
+        function discardDraftRoute() {
+            draftStates = [...appState.routeStates];
+            draftName = appState.routeName;
+            draftDirty = false; currentStopIndex = 0;
+            initSandboxDropdowns(); renderInfographicMap(); renderSandboxUI(); updateMapHUD(0);
+            showToast('הטיוטה בוטלה – חזרנו למסלול הפעיל.');
+        }
+
+        function confirmCommitRoute() { document.getElementById('confirm-modal').classList.remove('hidden'); }
+        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+        function commitDraftRoute() {
+            closeConfirmModal();
+            appState.routeStates = [...getDraftStates()];
+            appState.routeLegs = getDraftLegs();
+            appState.routeName = draftName || 'מסלול מותאם אישית';
+
+            // Auto-update Budget Fuel & Parks!
+            const tot = calcRouteTotals(appState.routeLegs);
+            const fuel = appState.budgetItems.find(i => i.id === 'b-fuel');
+            if (fuel) { fuel.usd = tot.fuelUsd; fuel.notes = `~${tot.mi.toLocaleString()} מייל (${tot.km.toLocaleString()} ק"מ)`; }
+            const parks = appState.budgetItems.find(i => i.id === 'b-parks');
+            if (parks) { parks.usd = tot.parksUsd; parks.notes = `${appState.routeLegs.length} לילות/מקטעים`; }
+
+            draftDirty = false;
+            saveState();
+            updateAllKPIs();
+            renderStatesAndItinerary();
+            renderRoute();
+            renderBudget();
+            renderInfographicMap();
+            renderSandboxUI();
+            showToast('האפליקציה כולה עודכנה למסלול החדש (כולל תקציב ודשבורד)!');
         }
 
         function buildMapStops() {
             const legs = getDraftLegs();
-            if (!legs.length) return [];
             const stops = [];
-            const firstSt = (legs[0].states && legs[0].states[0]) || 'MA';
+            const firstSt = legs[0].states[0];
             stops.push({ city: legs[0].from, state: firstSt, xy: getTileCenter(firstSt), legKm: 0, totalKm: 0, legHrs: 0, totalHrs: 0 });
             let cKm = 0, cHr = 0;
             legs.forEach(l => {
-                const km = Number(l.km) || 0, hr = Number(l.hours) || 0;
-                cKm += km; cHr += hr;
-                const st = (l.states && l.states[l.states.length - 1]) || 'CA';
-                stops.push({ city: l.to, state: st, xy: getTileCenter(st), legKm: km, totalKm: cKm, legHrs: hr, totalHrs: cHr });
+                cKm += l.km; cHr += l.hours;
+                const st = l.states[1];
+                stops.push({ city: l.to, state: st, xy: getTileCenter(st), legKm: l.km, totalKm: cKm, legHrs: l.hours, totalHrs: Math.round(cHr * 10) / 10 });
             });
             return stops;
         }
 
         function renderInfographicMap() {
             const svg = document.getElementById('us-infographic-map');
-            if (!svg) return;
             const ns = 'http://www.w3.org/2000/svg';
             svg.innerHTML = '';
-
             const stops = buildMapStops();
-            const visitedStates = new Set(stops.map(s => s.state));
+            const visited = new Set(stops.map(s => s.state));
 
-            // 1. Draw state tiles
             Object.entries(US_TILES).forEach(([code, [r, c]]) => {
-                const x = OFFSET_X + c * (TILE_W + GAP);
-                const y = OFFSET_Y + r * (TILE_H + GAP);
-                const isRoute = visitedStates.has(code);
-
-                const g = document.createElementNS(ns, 'g');
+                const x = OFFSET_X + c * (TILE_W + GAP), y = OFFSET_Y + r * (TILE_H + GAP);
+                const isR = visited.has(code);
                 const rect = document.createElementNS(ns, 'rect');
-                rect.setAttribute('x', x);
-                rect.setAttribute('y', y);
-                rect.setAttribute('width', TILE_W);
-                rect.setAttribute('height', TILE_H);
-                rect.setAttribute('rx', 12);
-                rect.setAttribute('fill', isRoute ? '#1E2D52' : '#0F172A');
-                rect.setAttribute('stroke', isRoute ? '#FF6B00' : '#263554');
-                rect.setAttribute('stroke-width', isRoute ? '2.5' : '1.5');
-                g.appendChild(rect);
-
+                rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', TILE_W); rect.setAttribute('height', TILE_H); rect.setAttribute('rx', 12);
+                rect.setAttribute('fill', isR ? '#1E2D52' : '#0F172A'); rect.setAttribute('stroke', isR ? '#FF6B00' : '#263554'); rect.setAttribute('stroke-width', isR ? '2.5' : '1.5');
+                svg.appendChild(rect);
                 const txt = document.createElementNS(ns, 'text');
-                txt.setAttribute('x', x + TILE_W / 2);
-                txt.setAttribute('y', y + TILE_H / 2 + 5);
-                txt.setAttribute('text-anchor', 'middle');
-                txt.setAttribute('fill', isRoute ? '#FFFFFF' : '#475569');
-                txt.setAttribute('font-size', '18');
-                txt.setAttribute('font-weight', '900');
-                txt.textContent = code;
-                g.appendChild(txt);
-                svg.appendChild(g);
+                txt.setAttribute('x', x + TILE_W / 2); txt.setAttribute('y', y + TILE_H / 2 + 5); txt.setAttribute('text-anchor', 'middle');
+                txt.setAttribute('fill', isR ? '#FFFFFF' : '#475569'); txt.setAttribute('font-size', '18'); txt.setAttribute('font-weight', '900');
+                txt.textContent = code; svg.appendChild(txt);
             });
 
-            // 2. Dashed full route line
             if (stops.length > 1) {
-                const pathFull = document.createElementNS(ns, 'path');
-                const dStr = stops.map((s, i) => `${i === 0 ? 'M' : 'L'}${s.xy[0]},${s.xy[1]}`).join(' ');
-                pathFull.setAttribute('d', dStr);
-                pathFull.setAttribute('fill', 'none');
-                pathFull.setAttribute('stroke', '#64748B');
-                pathFull.setAttribute('stroke-width', '4');
-                pathFull.setAttribute('stroke-dasharray', '8,8');
-                pathFull.setAttribute('stroke-linecap', 'round');
-                svg.appendChild(pathFull);
+                const pf = document.createElementNS(ns, 'path');
+                pf.setAttribute('d', stops.map((s, i) => `${i === 0 ? 'M' : 'L'}${s.xy[0]},${s.xy[1]}`).join(' '));
+                pf.setAttribute('fill', 'none'); pf.setAttribute('stroke', '#64748B'); pf.setAttribute('stroke-width', '4'); pf.setAttribute('stroke-dasharray', '8,8');
+                svg.appendChild(pf);
             }
-
-            // 3. Active colored trail
             const trail = document.createElementNS(ns, 'path');
-            trail.setAttribute('id', 'infographic-trail');
-            trail.setAttribute('fill', 'none');
-            trail.setAttribute('stroke', '#FF6B00');
-            trail.setAttribute('stroke-width', '7');
-            trail.setAttribute('stroke-linecap', 'round');
-            trail.setAttribute('stroke-linejoin', 'round');
+            trail.setAttribute('id', 'infographic-trail'); trail.setAttribute('fill', 'none'); trail.setAttribute('stroke', '#FF6B00'); trail.setAttribute('stroke-width', '7'); trail.setAttribute('stroke-linecap', 'round');
             svg.appendChild(trail);
 
-            // 4. Stop circles
             stops.forEach((s, i) => {
                 const c = document.createElementNS(ns, 'circle');
-                c.setAttribute('cx', s.xy[0]);
-                c.setAttribute('cy', s.xy[1]);
-                c.setAttribute('r', i === 0 || i === stops.length - 1 ? 10 : 7);
-                c.setAttribute('fill', i === 0 ? '#3B82F6' : i === stops.length - 1 ? '#10B981' : '#F59E0B');
-                c.setAttribute('stroke', '#060B19');
-                c.setAttribute('stroke-width', '2.5');
-                c.style.cursor = 'pointer';
-                c.onclick = () => jumpToStop(i);
-                svg.appendChild(c);
+                c.setAttribute('cx', s.xy[0]); c.setAttribute('cy', s.xy[1]); c.setAttribute('r', i === 0 || i === stops.length - 1 ? 10 : 7);
+                c.setAttribute('fill', i === 0 ? '#3B82F6' : i === stops.length - 1 ? '#10B981' : '#F59E0B'); c.setAttribute('stroke', '#060B19'); c.setAttribute('stroke-width', '2.5');
+                c.style.cursor = 'pointer'; c.onclick = () => jumpToStop(i); svg.appendChild(c);
             });
 
-            // 5. Big RV Marker
-            const rv = document.createElementNS(ns, 'g');
-            rv.setAttribute('id', 'rv-marker-info');
-            const bg = document.createElementNS(ns, 'circle');
-            bg.setAttribute('r', '20');
-            bg.setAttribute('fill', '#FF6B00');
-            bg.setAttribute('stroke', '#FFFFFF');
-            bg.setAttribute('stroke-width', '3');
+            const rv = document.createElementNS(ns, 'g'); rv.setAttribute('id', 'rv-marker-info');
+            const bg = document.createElementNS(ns, 'circle'); bg.setAttribute('r', '20'); bg.setAttribute('fill', '#FF6B00'); bg.setAttribute('stroke', '#FFFFFF'); bg.setAttribute('stroke-width', '3');
             rv.appendChild(bg);
-            const emoji = document.createElementNS(ns, 'text');
-            emoji.setAttribute('text-anchor', 'middle');
-            emoji.setAttribute('dominant-baseline', 'central');
-            emoji.setAttribute('font-size', '20');
-            emoji.textContent = '🚐';
-            rv.appendChild(emoji);
-            svg.appendChild(rv);
+            const em = document.createElementNS(ns, 'text'); em.setAttribute('text-anchor', 'middle'); em.setAttribute('dominant-baseline', 'central'); em.setAttribute('font-size', '20'); em.textContent = '🚐';
+            rv.appendChild(em); svg.appendChild(rv);
 
-            // Stop pills below
-            const pills = document.getElementById('map-stops-pills');
-            pills.innerHTML = '';
+            const pills = document.getElementById('map-stops-pills'); pills.innerHTML = '';
             stops.forEach((s, i) => {
                 const b = document.createElement('button');
-                b.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${i === currentStopIndex ? 'bg-hoops text-white' : 'bg-navy-800 text-slate-300 hover:bg-navy-700'}`;
-                b.textContent = `${i + 1}. ${s.city.split(',')[0].trim()}`;
-                b.onclick = () => jumpToStop(i);
-                pills.appendChild(b);
+                b.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold ${i === currentStopIndex ? 'bg-hoops text-white' : 'bg-navy-800 text-slate-300'}`;
+                b.textContent = `${i + 1}. ${s.city.split(',')[0]}`; b.onclick = () => jumpToStop(i); pills.appendChild(b);
             });
-
             drawRVAt(currentStopIndex, segProgress);
         }
 
         function drawRVAt(idx, t) {
-            const stops = buildMapStops();
-            if (!stops.length) return;
+            const stops = buildMapStops(); if (!stops.length) return;
             idx = Math.min(idx, stops.length - 1);
-            const p1 = stops[idx].xy;
-            const p2 = stops[Math.min(idx + 1, stops.length - 1)].xy;
-            const x = p1[0] + (p2[0] - p1[0]) * t;
-            const y = p1[1] + (p2[1] - p1[1]) * t;
-
-            const rv = document.getElementById('rv-marker-info');
-            if (rv) rv.setAttribute('transform', `translate(${x}, ${y})`);
-
+            const p1 = stops[idx].xy, p2 = stops[Math.min(idx + 1, stops.length - 1)].xy;
+            const x = p1[0] + (p2[0] - p1[0]) * t, y = p1[1] + (p2[1] - p1[1]) * t;
+            document.getElementById('rv-marker-info')?.setAttribute('transform', `translate(${x},${y})`);
             const pts = stops.slice(0, idx + 1).map(s => s.xy);
             if (t > 0 && idx < stops.length - 1) pts.push([x, y]);
-            const trail = document.getElementById('infographic-trail');
-            if (trail) trail.setAttribute('d', pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]},${p[1]}`).join(' '));
+            document.getElementById('infographic-trail')?.setAttribute('d', pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]},${p[1]}`).join(' '));
         }
 
         function updateMapHUD(idx) {
-            const stops = buildMapStops();
-            const s = stops[Math.min(idx, stops.length - 1)];
-            if (!s) return;
-            document.getElementById('hud-state').textContent = appState.statesData[s.state]?.name || s.state;
+            const stops = buildMapStops(); const s = stops[Math.min(idx, stops.length - 1)]; if (!s) return;
+            document.getElementById('hud-state').textContent = STATE_HUBS[s.state]?.name || s.state;
             document.getElementById('hud-city').textContent = s.city;
             document.getElementById('hud-leg-km').textContent = `${s.legKm.toLocaleString()} ק"מ`;
             document.getElementById('hud-total-km').textContent = `${s.totalKm.toLocaleString()} ק"מ`;
             document.getElementById('hud-leg-hrs').textContent = `${s.legHrs.toFixed(1)} ש'`;
             document.getElementById('hud-total-hrs').textContent = `${s.totalHrs.toFixed(1)} ש'`;
         }
-
-        function jumpToStop(idx) {
-            mapAnimating = false;
-            cancelAnimationFrame(mapAnimFrame);
-            document.getElementById('map-play-btn').innerHTML = `<i class="fa-solid fa-play"></i> <span>הפעל אנימציה</span>`;
-            currentStopIndex = idx;
-            segProgress = 0;
-            renderInfographicMap();
-            updateMapHUD(idx);
-        }
-
+        function jumpToStop(i) { mapAnimating = false; cancelAnimationFrame(mapAnimFrame); document.getElementById('map-play-btn').innerHTML = `<i class="fa-solid fa-play"></i> <span>הפעל אנימציה</span>`; currentStopIndex = i; segProgress = 0; renderInfographicMap(); updateMapHUD(i); }
+        function resetMapAnimation() { jumpToStop(0); }
         function toggleMapAnimation() {
             const btn = document.getElementById('map-play-btn');
-            if (mapAnimating) {
-                mapAnimating = false;
-                cancelAnimationFrame(mapAnimFrame);
-                btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>המשך אנימציה</span>`;
-                return;
-            }
+            if (mapAnimating) { mapAnimating = false; cancelAnimationFrame(mapAnimFrame); btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>המשך</span>`; return; }
             const stops = buildMapStops();
             if (currentStopIndex >= stops.length - 1) { currentStopIndex = 0; segProgress = 0; }
-            mapAnimating = true;
-            btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>השהה</span>`;
+            mapAnimating = true; btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>השהה</span>`;
             let last = performance.now();
-
             function step(now) {
                 if (!mapAnimating) return;
-                const speed = Number(document.getElementById('map-speed').value) || 2;
-                segProgress += ((now - last) / 1000) * 0.5 * speed;
+                segProgress += ((now - last) / 1000) * 0.5 * (Number(document.getElementById('map-speed').value) || 2);
                 last = now;
                 if (segProgress >= 1) {
-                    segProgress = 0;
-                    currentStopIndex++;
-                    updateMapHUD(currentStopIndex);
-                    if (currentStopIndex >= stops.length - 1) {
-                        drawRVAt(currentStopIndex, 0);
-                        mapAnimating = false;
-                        btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>הפעל שוב</span>`;
-                        return;
-                    }
+                    segProgress = 0; currentStopIndex++; updateMapHUD(currentStopIndex);
+                    if (currentStopIndex >= stops.length - 1) { drawRVAt(currentStopIndex, 0); mapAnimating = false; btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>הפעל שוב</span>`; return; }
                 }
                 drawRVAt(currentStopIndex, segProgress);
                 mapAnimFrame = requestAnimationFrame(step);
@@ -965,284 +791,138 @@
             mapAnimFrame = requestAnimationFrame(step);
         }
 
-        function resetMapAnimation() { jumpToStop(0); }
-
-        // ==================== SANDBOX ====================
-        function renderSandboxUI() {
-            const legs = getDraftLegs();
-            document.getElementById('sandbox-badge').classList.toggle('hidden', !draftDirty);
-            const pos = document.getElementById('sandbox-insert-pos');
-            pos.innerHTML = '<option value="end">הוסף בסוף המסלול</option>';
-            legs.forEach((l, i) => {
-                const o = document.createElement('option');
-                o.value = i; o.textContent = `הכנס לפני: ${l.to}`;
-                pos.appendChild(o);
+        // ==================== OTHER RENDERERS ====================
+        function renderStatesAndItinerary() {
+            const pills = document.getElementById('states-pills-container'); pills.innerHTML = '';
+            appState.routeStates.forEach(c => {
+                const b = document.createElement('button');
+                b.className = `px-3 py-1.5 rounded-xl text-xs font-bold border ${appState.selectedStateCode === c ? 'bg-hoops text-white border-hoops' : 'bg-slate-100 dark:bg-navy-800 border-slate-300 dark:border-navy-600'}`;
+                b.textContent = `${c} • ${STATE_HUBS[c]?.name || c}`;
+                b.onclick = () => { appState.selectedStateCode = c; renderStatesAndItinerary(); };
+                pills.appendChild(b);
             });
-            const list = document.getElementById('sandbox-legs-list');
-            list.innerHTML = '';
-            legs.forEach((l, i) => {
-                const d = document.createElement('div');
-                d.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 flex items-center justify-between gap-2';
-                d.innerHTML = `<div class="truncate"><span class="font-black text-hoops">${i + 1}.</span> ${l.from.split(',')[0]} → <span class="font-bold text-white">${l.to.split(',')[0]}</span><span class="text-[10px] text-slate-400 block">${l.km} ק"מ • ${l.hours} ש'</span></div>
-                <button onclick="removeSandboxLeg(${i})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500 hover:text-white transition"><i class="fa-solid fa-trash text-[11px]"></i></button>`;
-                list.appendChild(d);
-            });
-        }
+            const info = STATE_HUBS[appState.selectedStateCode] || STATE_HUBS.UT;
+            document.getElementById('state-detail-box').innerHTML = `<h4 class="font-black text-base">${info.name} (${info.city})</h4><p class="text-xs text-slate-400 mt-1">${info.highlight}</p>`;
 
-        function addSandboxStop() {
-            const preset = document.getElementById('sandbox-city-preset').value;
-            const custom = document.getElementById('sandbox-custom-name').value.trim();
-            const posVal = document.getElementById('sandbox-insert-pos').value;
-            const kmIn = Number(document.getElementById('sandbox-km').value);
-
-            let city = '', st = 'UT';
-            if (preset) { [city, st] = preset.split('|'); }
-            else if (custom) {
-                city = custom;
-                const m = custom.match(/,\s*([A-Z]{2})/);
-                if (m) st = m[1];
-            } else { showToast('בחר תחנה או הקלד שם עיר.', 'info'); return; }
-
-            const legs = getDraftLegs();
-            const idx = posVal === 'end' ? legs.length : Number(posVal);
-            const prev = idx === 0 ? (legs[0]?.from || 'Boston, MA') : legs[idx - 1].to;
-            const estKm = kmIn > 0 ? kmIn : 550;
-            const estHr = Math.round((estKm / 95) * 10) / 10;
-
-            legs.splice(idx, 0, {
-                id: 'sb-' + Date.now(), day: (legs[idx - 1]?.day || 5) + 1,
-                from: prev, to: city, states: [st], km: estKm, mi: Math.round(estKm * 0.621),
-                hours: estHr, bestTime: 'תחנת ניסוי', park: 'TBD', parkLink: 'https://koa.com', completed: false
-            });
-            if (legs[idx + 1]) legs[idx + 1].from = city;
-            draftDirty = true;
-            document.getElementById('sandbox-custom-name').value = '';
-            document.getElementById('sandbox-km').value = '';
-            renderSandboxUI(); renderInfographicMap();
-            showToast(`נוספה תחנת ניסוי: ${city}`);
-        }
-
-        function removeSandboxLeg(i) {
-            const legs = getDraftLegs();
-            if (legs.length <= 1) return;
-            legs.splice(i, 1);
-            if (legs[i] && i > 0) legs[i].from = legs[i - 1].to;
-            draftDirty = true;
-            renderSandboxUI(); renderInfographicMap();
-        }
-
-        function discardDraftRoute() {
-            draftLegs = JSON.parse(JSON.stringify(appState.routeLegs));
-            draftDirty = false; currentStopIndex = 0;
-            renderSandboxUI(); renderInfographicMap(); updateMapHUD(0);
-            showToast('הטיוטה בוטלה.');
-        }
-
-        function commitDraftRoute() {
-            appState.routeLegs = JSON.parse(JSON.stringify(getDraftLegs()));
-            draftDirty = false; saveState();
-            renderRoute(); updateAllKPIs(); renderSandboxUI(); renderInfographicMap();
-            showToast('המסלול הראשי עודכן ונשמר!');
-        }
-
-        // ==================== OTHER TABS RENDER ====================
-        function renderStatesEncyclopedia() {
-            const pills = document.getElementById('states-pills-container');
-            pills.innerHTML = '';
-            Object.entries(appState.statesData).forEach(([code, st]) => {
-                const btn = document.createElement('button');
-                btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition border ${appState.selectedStateCode === code ? 'bg-hoops text-white border-hoops shadow-md' : 'bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-navy-600'}`;
-                btn.textContent = `${code} • ${st.name.split(' ')[0]}`;
-                btn.onclick = () => { appState.selectedStateCode = code; saveState(); renderStatesEncyclopedia(); };
-                pills.appendChild(btn);
-            });
-            const s = appState.statesData[appState.selectedStateCode] || appState.statesData.UT;
-            document.getElementById('state-detail-box').innerHTML = `<div class="flex justify-between mb-2"><h4 class="text-lg font-black">${s.name}</h4><span class="text-xs font-bold text-hoops">${s.politics}</span></div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                <div class="p-2 rounded-xl bg-white dark:bg-navy-900"><span class="text-slate-400 block">שטח</span><b>${s.area}</b></div>
-                <div class="p-2 rounded-xl bg-white dark:bg-navy-900"><span class="text-slate-400 block">אוכלוסייה</span><b>${s.pop}</b></div>
-                <div class="p-2 rounded-xl bg-white dark:bg-navy-900"><span class="text-slate-400 block">מושל/ת</span><b>${s.governor}</b></div>
-                <div class="p-2 rounded-xl bg-white dark:bg-navy-900"><span class="text-slate-400 block">בירה</span><b>${s.capital}</b></div>
-            </div>`;
-        }
-
-        function renderItinerary() {
-            const filter = document.getElementById('itinerary-phase-filter').value;
-            const c = document.getElementById('itinerary-days-container');
-            c.innerHTML = '';
-            appState.itineraryDays.filter(d => filter === 'all' || d.phase === filter).forEach(item => {
-                c.innerHTML += `<div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
-                    <div class="flex justify-between items-center mb-2">
-                        <h4 class="font-black text-base"><span class="px-2 py-0.5 rounded bg-hoops text-white text-xs ml-2">יום ${item.day}</span>${item.title}</h4>
-                        <a href="${item.link}" target="_blank" class="text-xs text-blue-400 font-bold">מפה ←</a>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <div><b class="text-hoops">אטרקציות:</b> ${item.attractions}</div>
-                        <div><b class="text-amber-500">היסטוריה:</b> ${item.history}</div>
-                        <div><b class="text-emerald-500">אוכל:</b> ${item.food}</div>
-                        <div><b class="text-purple-400">קניות:</b> ${item.shopping}</div>
-                    </div>
+            const ic = document.getElementById('itinerary-days-container'); ic.innerHTML = '';
+            appState.routeLegs.forEach((l, i) => {
+                ic.innerHTML += `<div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 text-xs sm:text-sm">
+                    <span class="px-2 py-0.5 rounded bg-hoops text-white font-bold ml-2">מקטע ${i + 1}</span>
+                    <b>${l.from}</b> → <b>${l.to}</b> <span class="text-slate-400 mr-2">(${l.km} ק"מ • ${l.hours} ש' נהיגה)</span>
                 </div>`;
             });
         }
 
         function renderRoute() {
-            const c = document.getElementById('route-legs-container');
-            c.innerHTML = '';
-            appState.routeLegs.forEach((leg, i) => {
-                c.innerHTML += `<div class="rounded-2xl p-4 border shadow-sm flex flex-wrap items-center justify-between gap-3 ${leg.completed ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-navy-700'}">
-                    <div class="flex items-center gap-3">
-                        <input type="checkbox" ${leg.completed ? 'checked' : ''} onchange="toggleRouteLeg(${i})" class="w-5 h-5 accent-emerald-500">
-                        <div><span class="px-2 py-0.5 rounded bg-hoops/20 text-hoops text-xs font-black">יום ${leg.day}</span>
-                        <span class="font-black text-sm mr-1 ${leg.completed ? 'line-through text-slate-400' : ''}">${leg.from} ← ${leg.to}</span>
-                        <div class="text-xs text-slate-400 mt-0.5">${leg.bestTime}</div></div>
-                    </div>
-                    <div class="text-xs font-bold flex items-center gap-3">
-                        <span>${leg.km} ק"מ</span><span class="text-blue-400">${leg.hours} ש'</span>
-                        <a href="${leg.parkLink}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-500">${leg.park}</a>
-                    </div>
+            const c = document.getElementById('route-legs-container'); c.innerHTML = '';
+            appState.routeLegs.forEach((l, i) => {
+                c.innerHTML += `<div class="p-4 rounded-2xl border flex items-center justify-between gap-3 ${l.completed ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-navy-700'}">
+                    <div class="flex items-center gap-3"><input type="checkbox" ${l.completed ? 'checked' : ''} onchange="appState.routeLegs[${i}].completed=!appState.routeLegs[${i}].completed;saveState();renderRoute();updateAllKPIs();" class="w-5 h-5 accent-emerald-500">
+                    <div><b class="${l.completed ? 'line-through text-slate-400' : ''}">${l.from} ← ${l.to}</b><span class="block text-xs text-slate-400">${l.park}</span></div></div>
+                    <div class="text-xs font-bold">${l.km} ק"מ • ${l.hours} ש'</div>
                 </div>`;
             });
         }
-        function toggleRouteLeg(i) { appState.routeLegs[i].completed = !appState.routeLegs[i].completed; saveState(); renderRoute(); updateAllKPIs(); }
 
         function renderLogistics() {
             const c = document.getElementById('logistics-container'); c.innerHTML = '';
-            let done = 0;
-            appState.logisticsChecklist.forEach((item, i) => {
-                if (item.done) done++;
-                c.innerHTML += `<div class="p-4 rounded-2xl border flex items-center justify-between gap-3 ${item.done ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-navy-700'}">
-                    <div class="flex items-center gap-3"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="appState.logisticsChecklist[${i}].done=!appState.logisticsChecklist[${i}].done;saveState();renderLogistics();" class="w-5 h-5 accent-emerald-500">
-                    <div><span class="text-[11px] font-bold text-hoops block">${item.timeframe}</span><span class="text-sm font-bold ${item.done ? 'line-through text-slate-400' : ''}">${item.task}</span></div></div>
-                    <a href="${item.link}" target="_blank" class="px-3 py-1.5 rounded-xl bg-blue-600/15 text-blue-500 text-xs font-bold">${item.linkText}</a>
+            let d = 0;
+            appState.logisticsChecklist.forEach((it, i) => {
+                if (it.done) d++;
+                c.innerHTML += `<div class="p-4 rounded-2xl border flex items-center gap-3 ${it.done ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-navy-700'}">
+                    <input type="checkbox" ${it.done ? 'checked' : ''} onchange="appState.logisticsChecklist[${i}].done=!appState.logisticsChecklist[${i}].done;saveState();renderLogistics();" class="w-5 h-5 accent-emerald-500">
+                    <div><span class="text-[11px] font-bold text-hoops block">${it.timeframe}</span><span class="text-sm font-bold">${it.task}</span></div>
                 </div>`;
             });
-            document.getElementById('logistics-progress-text').textContent = `${done} / ${appState.logisticsChecklist.length}`;
+            document.getElementById('logistics-progress-text').textContent = `${d} / ${appState.logisticsChecklist.length}`;
         }
 
         function renderBudget() {
             const tb = document.getElementById('budget-table-body'); tb.innerHTML = '';
-            let totalUsd = 0; const cats = {};
-            appState.budgetItems.forEach((item, i) => {
-                const usd = Number(item.usd) || 0; totalUsd += usd;
-                cats[item.category] = { usd: (cats[item.category]?.usd || 0) + usd, color: item.color || '#FF6B00' };
+            let tot = 0;
+            appState.budgetItems.forEach((it, i) => {
+                tot += Number(it.usd) || 0;
                 tb.innerHTML += `<tr>
-                    <td class="p-3.5 font-bold">${item.category}</td><td class="p-3.5 font-bold">${item.name}</td><td class="p-3.5 text-slate-400">${item.notes}</td>
-                    <td class="p-3.5"><input type="number" value="${usd}" onchange="appState.budgetItems[${i}].usd=Number(this.value)||0;saveState();renderBudget();" class="w-24 bg-slate-100 dark:bg-navy-800 px-2 py-1 rounded font-black text-hoops"></td>
-                    <td class="p-3.5 font-bold text-emerald-500">${Math.round(usd * appState.exchangeRate).toLocaleString()} ₪</td>
+                    <td class="p-3 font-bold">${it.category}</td><td class="p-3 font-bold">${it.name}</td><td class="p-3 text-slate-400">${it.notes}</td>
+                    <td class="p-3"><input type="number" value="${it.usd}" onchange="appState.budgetItems[${i}].usd=Number(this.value)||0;saveState();renderBudget();" class="w-24 bg-slate-100 dark:bg-navy-800 px-2 py-1 rounded font-black text-hoops"></td>
+                    <td class="p-3 font-bold text-emerald-500">${Math.round(it.usd * appState.exchangeRate).toLocaleString()} ₪</td>
                 </tr>`;
             });
-            const ils = Math.round(totalUsd * appState.exchangeRate);
-            document.getElementById('budget-grand-usd').textContent = '$' + totalUsd.toLocaleString();
-            document.getElementById('budget-daily-usd').textContent = '$' + Math.round(totalUsd / 23).toLocaleString();
-            document.getElementById('budget-fx-display').textContent = Number(appState.exchangeRate).toFixed(2);
-            document.getElementById('budget-grand-ils').textContent = ils.toLocaleString() + ' ₪';
-            document.getElementById('budget-monthly-save').textContent = Math.round(ils / 19).toLocaleString() + ' ₪';
+            document.getElementById('budget-grand-usd').textContent = '$' + tot.toLocaleString();
+            document.getElementById('budget-grand-ils').textContent = Math.round(tot * appState.exchangeRate).toLocaleString() + ' ₪';
             document.getElementById('fx-input').value = Number(appState.exchangeRate).toFixed(2);
-            const bar = document.getElementById('budget-visual-bar'), leg = document.getElementById('budget-legend');
-            bar.innerHTML = ''; leg.innerHTML = '';
-            Object.entries(cats).forEach(([k, v]) => {
-                const p = totalUsd ? (v.usd / totalUsd * 100).toFixed(1) : 0;
-                bar.innerHTML += `<div style="width:${p}%;background:${v.color}"></div>`;
-                leg.innerHTML += `<span><i class="fa-solid fa-circle text-[8px]" style="color:${v.color}"></i> ${k} (${p}%)</span>`;
-            });
             updateAllKPIs();
         }
         function updateExchangeRate(v) { if (parseFloat(v) > 0) { appState.exchangeRate = parseFloat(v); saveState(); renderBudget(); } }
-        function applyBudgetPreset(p) {
-            const m = { smart: 0.85, comfort: 1, premium: 1.15 }[p] || 1;
-            appState.budgetItems.forEach((it, i) => { it.usd = Math.round(DEFAULT_STATE.budgetItems[i].usd * m); });
-            saveState(); renderBudget(); showToast('תרחיש עודכן!');
-        }
-        function addCustomBudgetItem() { appState.budgetItems.push({ id: 'b-' + Date.now(), category: 'מותאם', name: 'הוצאה חדשה', notes: '', usd: 500, color: '#EC4899' }); saveState(); renderBudget(); }
 
-        // ==================== CHATS (API) ====================
-        function renderChatMessages(type) {
-            const c = document.getElementById(`${type}-chat-messages`); c.innerHTML = '';
-            (type === 'advisor' ? appState.advisorMessages : appState.devMessages).forEach(m => {
+        // ==================== GEMINI API (Fixed Model + Real Error Display) ====================
+        function changeApiKey() {
+            const k = prompt('הכנס מפתח Gemini API חדש:');
+            if (k && k.trim()) { localStorage.setItem('gemini_api_key', k.trim()); showToast('מפתח API נשמר!'); }
+        }
+        function renderChat() {
+            const c = document.getElementById('advisor-chat-messages'); c.innerHTML = '';
+            appState.advisorMessages.forEach(m => {
                 c.innerHTML += `<div class="flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}"><div class="max-w-[85%] rounded-2xl px-4 py-2 text-xs sm:text-sm ${m.role === 'user' ? 'bg-slate-200 dark:bg-navy-800' : 'bg-blue-600/15 border border-blue-500/30'}">${m.text.replace(/\n/g, '<br>')}</div></div>`;
             });
             c.scrollTop = c.scrollHeight;
         }
-        function clearChat(type) {
-            if (type === 'advisor') appState.advisorMessages = [{ role: 'ai', text: 'השיחה נוקתה.' }];
-            else appState.devMessages = [{ role: 'ai', text: 'יומן הפיתוח נוקה.' }];
-            saveState(); renderChatMessages(type);
-        }
-        function sendQuickAdvisor(t) { document.getElementById('advisor-input').value = t; handleAdvisorSubmit(new Event('submit')); }
-        function sendQuickDev(t) { document.getElementById('dev-input').value = t; handleDevSubmit(new Event('submit')); }
-        async function handleAdvisorSubmit(e) {e.preventDefault();
-    const q = document.getElementById('advisor-input').value.trim();
-    if (!q) return;
-    document.getElementById('advisor-input').value = '';
-    appState.advisorMessages.push({ role: 'user', text: q });
-    saveState();
-    renderChatMessages('advisor');
+        function clearChat() { appState.advisorMessages = [{ role: 'ai', text: 'השיחה נוקתה.' }]; saveState(); renderChat(); }
 
-    try {
-let apiKey = localStorage.getItem('gemini_api_key');
-if (!apiKey) {
-    apiKey = prompt('הכנס את מפתח ה-Gemini API שלך (יישמר בדפדפן לפעמים הבאות):');
-    if (!apiKey) {
-        appState.advisorMessages.push({ role: 'ai', text: 'לא הוזן מפתח API.' });
-        saveState(); renderChatMessages('advisor'); return;
-    }
-    localStorage.setItem('gemini_api_key', apiKey.trim());
-}        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: `אתה יועץ טיולים למשפחה הישראלית של עידו שמתכננת טיול קרוואן בארה"ב ביולי 2028 (23 יום, בוסטון עד LA ואולימפיאדת LA28). ענה בעברית קצרה ופרקטית לשאלה: ${q}` }] }]
-            })
-        });
-        const data = await res.json();
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'לא התקבלה תשובה מהשרת.';
-        appState.advisorMessages.push({ role: 'ai', text: reply });
-    } catch (err) {
-        appState.advisorMessages.push({ role: 'ai', text: 'שגיאה בתקשורת עם Gemini API. בדוק את המפתח או החיבור לרשת.' });
-    }
-    saveState();
-    renderChatMessages('advisor');
-        }
-        async function handleDevSubmit(e) {
+        async function handleAdvisorSubmit(e) {
             e.preventDefault();
-            const q = document.getElementById('dev-input').value.trim(); if (!q) return;
-            document.getElementById('dev-input').value = '';
-            appState.devMessages.push({ role: 'user', text: q });
-            appState.devMessages.push({ role: 'ai', text: 'מצוין! שים לב שאת ניסויי המסלול ניתן לעשות עכשיו ישירות בטאב "מפה אינפוגרפית ואנימציה".' });
-            saveState(); renderChatMessages('dev');
-        }
-        async function optimizeRouteWithAI() { switchTab('map'); showToast('השתמש בארגז החול כאן למטה לניסוי ועדכון תחנות!', 'info'); }
+            const q = document.getElementById('advisor-input').value.trim(); if (!q) return;
+            document.getElementById('advisor-input').value = '';
+            appState.advisorMessages.push({ role: 'user', text: q });
+            saveState(); renderChat();
 
-        // ==================== EXPORT / RESET ====================
-        function exportBackupJSON() {
-            const a = document.createElement('a');
-            a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
-            a.download = 'Coast2Coast_2028_Backup.json'; a.click();
+            let apiKey = localStorage.getItem('gemini_api_key');
+            if (!apiKey) {
+                apiKey = prompt('הכנס מפתח Gemini API (יישמר בדפדפן):');
+                if (!apiKey) { appState.advisorMessages.push({ role: 'ai', text: 'לא הוזן מפתח API.' }); saveState(); renderChat(); return; }
+                localStorage.setItem('gemini_api_key', apiKey.trim());
+            }
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `אתה יועץ טיולים למשפחת עידו בטיול קרוואן בארה"ב יולי 2028. המסלול העדכני שלהם: ${appState.routeStates.join(' -> ')} (${appState.routeName}). ענה בעברית קצרה ופרקטית: ${q}` }] }]
+                    })
+                });
+                const data = await res.json();
+                if (data.error) {
+                    appState.advisorMessages.push({ role: 'ai', text: `שגיאת API (${data.error.code}): ${data.error.message}` });
+                } else {
+                    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'לא התקבלה תשובה.';
+                    appState.advisorMessages.push({ role: 'ai', text: reply });
+                }
+            } catch (err) {
+                appState.advisorMessages.push({ role: 'ai', text: `שגיאת תקשורת: ${err.message}` });
+            }
+            saveState(); renderChat();
         }
+
         function downloadMutatedHTML() {
-            let html = document.documentElement.outerHTML;
-            const tag = `<script>localStorage.setItem('coast2coast_2028_state_v1', ${JSON.stringify(JSON.stringify(appState))});<\/script>`;
-            html = html.replace('</head>', `${tag}\n</head>`);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html;charset=utf-8' }));
+            a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
             a.download = 'Coast2Coast_USA_2028_Updated.html'; a.click();
-            showToast('קובץ HTML מעודכן הורד!');
         }
         function resetAllData() { appState = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); location.reload(); }
 
-        // ==================== INIT ====================
         window.onload = function () {
             applyTheme();
-            updateCountdown();
-            renderStatesEncyclopedia();
-            renderItinerary();
+            const days = Math.max(0, Math.floor((new Date('2028-07-01T08:00:00') - new Date()) / 86400000));
+            document.getElementById('cd-days').textContent = days;
+            document.getElementById('cd-weeks').textContent = Math.floor(days / 7);
+            document.getElementById('cd-months').textContent = Math.floor(days / 30.44);
+            updateAllKPIs();
+            renderStatesAndItinerary();
             renderRoute();
             renderLogistics();
             renderBudget();
-            renderChatMessages('advisor');
-            renderChatMessages('dev');
-            updateAllKPIs();
+            renderChat();
         };
     </script>
 </body>
