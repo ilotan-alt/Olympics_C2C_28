@@ -423,25 +423,41 @@
             return { km, mi: Math.round(km * 0.621), hours: Math.round((km / 92) * 10) / 10 };
         }
         function buildLegsFromStates(statesArr) {
-            const legs = [];
-            let day = 5;
-            for (let i = 0; i < statesArr.length - 1; i++) {
-                const s1 = statesArr[i], s2 = statesArr[i + 1];
-                const est = estLegFromTiles(s1, s2);
-                legs.push({
-                    id: `leg-${i}-${s1}-${s2}`,
-                    day,
-                    from: STATE_HUBS[s1]?.city || s1,
-                    to: STATE_HUBS[s2]?.city || s2,
-                    states: [s1, s2],
-                    km: est.km, mi: est.mi, hours: est.hours,
-                    park: `${s2} KOA / חניון RV`,
-                    completed: false
-                });
-                day += (est.km > 650 ? 2 : 1);
-            }
-            return legs;
+    const legs = [];
+    const MAX_HOURS_PER_DAY = 5.5;
+    let day = 5;
+
+    for (let i = 0; i < statesArr.length - 1; i++) {
+        const s1 = statesArr[i], s2 = statesArr[i + 1];
+        const est = estLegFromTiles(s1, s2);
+        const fromCity = STATE_HUBS[s1]?.city || s1;
+        const toCity = STATE_HUBS[s2]?.city || s2;
+
+        // אם המקטע ארוך מ-5.5 שעות – מפצל אותו אוטומטית לימי נהיגה של עד 5.5 שעות
+        const daysNeeded = Math.max(1, Math.ceil(est.hours / MAX_HOURS_PER_DAY));
+        const kmPerDay = Math.round(est.km / daysNeeded);
+        const hrsPerDay = Math.round((est.hours / daysNeeded) * 10) / 10;
+
+        for (let d = 1; d <= daysNeeded; d++) {
+            const labelFrom = daysNeeded === 1 ? fromCity : (d === 1 ? fromCity : `עצירת ביניים (${s1}→${s2})`);
+            const labelTo = daysNeeded === 1 ? toCity : (d === daysNeeded ? toCity : `עצירת ביניים (${s1}→${s2})`);
+            legs.push({
+                id: `leg-${i}-${d}-${s1}-${s2}`,
+                day,
+                from: labelFrom,
+                to: labelTo,
+                states: [s1, s2],
+                km: kmPerDay,
+                mi: Math.round(kmPerDay * 0.621),
+                hours: hrsPerDay,
+                park: d === daysNeeded ? `${s2} KOA / חניון RV` : `חניון לילה בדרך ל-${s2}`,
+                completed: false
+            });
+            day += 1;
         }
+    }
+    return legs;
+}
 
         const DEFAULT_STATE = {
             theme: 'dark',
