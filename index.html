@@ -3022,7 +3022,11 @@
         }
 
         // ==================== GEMINI API INTEGRATION (CHATS & LIVE DEV) ====================
-        const GEMINI_API_KEY = ""; // Provided at runtime by environment
+        let GEMINI_API_KEY = localStorage.getItem('GEMINI_API_KEY') || "";
+if (!GEMINI_API_KEY) {
+  GEMINI_API_KEY = prompt("הדבק את ה-Gemini API Key שלך (יישמר בדפדפן שלך בלבד):") || "";
+  if (GEMINI_API_KEY) localStorage.setItem('GEMINI_API_KEY', GEMINI_API_KEY.trim());
+} // Provided at runtime by environment
 
         async function callGeminiAPI(promptText, systemInstructionText, jsonSchema = null) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
