@@ -116,7 +116,7 @@
                 </div>
             </div>
 
-            <!-- Live KPIs -->
+          <!-- Live KPIs (Row 1 - Original) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
                     <div class="text-xs font-bold text-slate-400 mb-1">מרחק נסיעה כולל במסלול</div>
@@ -127,7 +127,7 @@
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
                     <div class="text-xs font-bold text-slate-400 mb-1">שעות נהיגה נטו</div>
                     <div class="text-2xl font-black"><span id="kpi-hours-done">0.0</span> / <span id="kpi-hours-total">0</span> ש'</div>
-                    <div class="text-xs text-slate-400">מקסימום ~6 שעות נהיגה ביום</div>
+                    <div class="text-xs text-slate-400">יעד: עד 5 ש' (עד 3 ימים של 6 ש')</div>
                     <div class="w-full bg-slate-200 dark:bg-navy-800 h-2 rounded-full mt-2 overflow-hidden"><div id="kpi-hours-bar" class="bg-blue-500 h-full rounded-full" style="width:0%"></div></div>
                 </div>
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
@@ -140,6 +140,43 @@
                     <div class="text-xs font-bold text-slate-400 mb-1">תקציב טיול מעודכן</div>
                     <div id="kpi-budget-total" class="text-2xl font-black text-gold">$26,500</div>
                     <div class="text-xs text-slate-400">דלק וחניונים מחושבים לפי המסלול</div>
+                </div>
+            </div>
+
+            <!-- Live KPIs (Row 2 - New Daily Stats & Days) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
+                    <div class="text-xs font-bold text-slate-400 mb-2">נסיעה ליום (התפלגות)</div>
+                    <div class="grid grid-cols-3 gap-1.5 text-center">
+                        <div class="bg-slate-100 dark:bg-navy-800 rounded-xl p-1.5">
+                            <span class="block text-[10px] text-slate-400">קצר ביותר</span>
+                            <span id="kpi-day-min" class="text-sm font-black text-emerald-500">0.0 ש'</span>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-navy-800 rounded-xl p-1.5">
+                            <span class="block text-[10px] text-slate-400">ממוצע</span>
+                            <span id="kpi-day-avg" class="text-sm font-black text-blue-400">0.0 ש'</span>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-navy-800 rounded-xl p-1.5">
+                            <span class="block text-[10px] text-slate-400">ארוך ביותר</span>
+                            <span id="kpi-day-max" class="text-sm font-black text-hoops">0.0 ש'</span>
+                        </div>
+                    </div>
+                    <div id="kpi-6h-warning" class="text-[11px] font-bold mt-2 text-slate-400">ימי 6 ש': 0 / 3 מותר</div>
+                </div>
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
+                    <div class="text-xs font-bold text-slate-400 mb-1"># RV Parks</div>
+                    <div id="kpi-rv-parks" class="text-2xl font-black text-purple-400">14</div>
+                    <div class="text-xs text-slate-400">חניוני לילה מתוכננים בדרך</div>
+                </div>
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
+                    <div class="text-xs font-bold text-slate-400 mb-1">ימי טיול (סה"כ)</div>
+                    <div id="kpi-trip-days" class="text-2xl font-black">23 ימים</div>
+                    <div class="text-xs text-slate-400">כולל חוף מזרחי, RV, LA ווגאס</div>
+                </div>
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
+                    <div class="text-xs font-bold text-slate-400 mb-1">ימי RV (נהיגה נטו)</div>
+                    <div id="kpi-rv-days" class="text-2xl font-black text-hoops">14 ימים</div>
+                    <div class="text-xs text-slate-400">מתעדכן לפי יעד הימים בתכנון</div>
                 </div>
             </div>
 
@@ -282,6 +319,20 @@
                 </div>
 
                 <!-- Controls: Add or Replace State -->
+              <!-- Target RV Driving Days Control -->
+                <div class="p-3 rounded-xl bg-hoops/10 border border-hoops/40 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-hoops"></i>
+                        <div>
+                            <div class="text-xs font-black text-white">מספר ימי נהיגה כולל (RV נטו)</div>
+                            <div class="text-[11px] text-slate-300">מחלק אוטומטית את כל המסלול ליעד (עד 5 ש' ביום, מקס' 3 ימים של 6 ש')</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="target-rv-days-input" min="5" max="30" value="14" class="w-16 px-2.5 py-1.5 rounded-xl bg-navy-950 border border-hoops text-center text-sm font-black text-hoops">
+                        <button onclick="applyTargetDrivingDays()" class="px-4 py-1.5 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-black transition">חשב מסלול מחדש</button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-navy-700 space-y-2">
                         <div class="text-xs font-black text-emerald-400">1. הוסף מדינה / תחנה למסלול</div>
