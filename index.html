@@ -427,6 +427,7 @@
         const STATE_HUBS = {
             MA: { city: 'Boston, MA', name: 'מסצ\'וסטס', highlight: 'בוסטון ואיסוף הקרוואן' },
             NY: { city: 'Watkins Glen, NY', name: 'ניו יורק', highlight: 'ניו יורק ואגמי האצבעות' },
+            NJ: { city: 'Newark / North NJ, NJ', name: 'ניו ג\'רזי', highlight: 'נקודת איסוף הקרוואן (יציאה ממנהטן)' },
             PA: { city: 'Pittsburgh, PA', name: 'פנסילבניה', highlight: 'אגם אירי ומסדרון פנסילבניה' },
             OH: { city: 'Sandusky, OH', name: 'אוהיו', highlight: 'סנדוסקי ואגם אירי' },
             IN: { city: 'Indianapolis, IN', name: 'אינדיאנה', highlight: 'מדינת הכדורסל' },
@@ -458,11 +459,10 @@
         };
 
         const ROUTE_PRESETS = {
-            center: ['MA', 'NY', 'OH', 'IL', 'MO', 'KS', 'CO', 'UT', 'AZ', 'CA', 'NV'],
-            north:  ['MA', 'NY', 'OH', 'IL', 'MN', 'SD', 'WY', 'MT', 'WA', 'OR', 'CA', 'NV'],
-            south:  ['MA', 'VA', 'NC', 'TN', 'LA', 'TX', 'NM', 'AZ', 'CA', 'NV']
-        };
-
+    center: ['NJ', 'PA', 'OH', 'IL', 'MO', 'KS', 'CO', 'UT', 'AZ', 'CA', 'NV'],
+    north:  ['NJ', 'NY', 'OH', 'IL', 'MN', 'SD', 'WY', 'MT', 'WA', 'OR', 'CA', 'NV'],
+    south:  ['NJ', 'VA', 'NC', 'TN', 'LA', 'TX', 'NM', 'AZ', 'CA', 'NV']
+};
         const TILE_W = 80, TILE_H = 74, GAP = 7, OFFSET_X = 35, OFFSET_Y = 65;
         function getTileCenter(code) {
             const rc = US_TILES[code] || [3, 4];
