@@ -116,7 +116,7 @@
                 </div>
             </div>
 
-          <!-- Live KPIs (Row 1 - Original) -->
+            <!-- Live KPIs (Row 1) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
                     <div class="text-xs font-bold text-slate-400 mb-1">מרחק נסיעה כולל במסלול</div>
@@ -132,7 +132,7 @@
                 </div>
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
                     <div class="text-xs font-bold text-slate-400 mb-1">מדינות בארה"ב במסלול</div>
-                    <div class="text-2xl font-black"><span id="kpi-states-done">0</span> / <span id="kpi-states-total">13</span> מדינות</div>
+                    <div class="text-2xl font-black"><span id="kpi-states-done">0</span> / <span id="kpi-states-total">11</span> מדינות</div>
                     <div class="text-xs text-slate-400">מתעדכן אוטומטית מהמפה</div>
                     <div class="w-full bg-slate-200 dark:bg-navy-800 h-2 rounded-full mt-2 overflow-hidden"><div id="kpi-states-bar" class="bg-emerald-500 h-full rounded-full" style="width:0%"></div></div>
                 </div>
@@ -143,7 +143,7 @@
                 </div>
             </div>
 
-            <!-- Live KPIs (Row 2 - New Daily Stats & Days) -->
+            <!-- Live KPIs (Row 2) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-md">
                     <div class="text-xs font-bold text-slate-400 mb-2">נסיעה ליום (התפלגות)</div>
@@ -188,7 +188,7 @@
                             <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-robot ml-1"></i> תיבת התייעצות חכמה (Gemini Advisor)</h3>
                             <p class="text-[11px] text-blue-200">מכירה את המסלול העדכני והעדפות האוכל שלכם</p>
                         </div>
-                        <button onclick="clearChat('advisor')" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg">נקה</button>
+                        <button onclick="clearChat()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg">נקה</button>
                     </div>
                     <div id="advisor-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50 dark:bg-navy-950/50 text-sm"></div>
                     <form onsubmit="handleAdvisorSubmit(event)" class="p-3 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-navy-700 flex gap-2">
@@ -281,7 +281,7 @@
                 <div class="mt-3 px-2 flex flex-wrap items-center justify-center gap-1.5" id="map-stops-pills"></div>
             </div>
 
-            <!-- Impact Preview Banner (Visible when draftDirty is true!) -->
+            <!-- Impact Preview Banner -->
             <div id="impact-preview-box" class="hidden rounded-2xl p-5 bg-gradient-to-l from-amber-900/50 via-navy-900 to-navy-900 border-2 border-amber-500/70 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -318,8 +318,7 @@
                     </div>
                 </div>
 
-                <!-- Controls: Add or Replace State -->
-              <!-- Target RV Driving Days Control -->
+                <!-- Target RV Driving Days Control -->
                 <div class="p-3 rounded-xl bg-hoops/10 border border-hoops/40 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-calendar-days text-hoops"></i>
@@ -333,6 +332,8 @@
                         <button onclick="applyTargetDrivingDays()" class="px-4 py-1.5 rounded-xl bg-hoops hover:bg-hoops-hover text-white text-xs font-black transition">חשב מסלול מחדש</button>
                     </div>
                 </div>
+
+                <!-- Controls: Add or Replace State -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-navy-700 space-y-2">
                         <div class="text-xs font-black text-emerald-400">1. הוסף מדינה / תחנה למסלול</div>
@@ -473,50 +474,69 @@
             const km = Math.max(180, Math.round(dist * 460));
             return { km, mi: Math.round(km * 0.621), hours: Math.round((km / 92) * 10) / 10 };
         }
-        function buildLegsFromStates(statesArr) {
-    const legs = [];
-    const MAX_HOURS_PER_DAY = 5.5;
-    let day = 5;
 
-    for (let i = 0; i < statesArr.length - 1; i++) {
-        const s1 = statesArr[i], s2 = statesArr[i + 1];
-        const est = estLegFromTiles(s1, s2);
-        const fromCity = STATE_HUBS[s1]?.city || s1;
-        const toCity = STATE_HUBS[s2]?.city || s2;
+        function buildLegsFromStates(statesArr, targetDaysOverride) {
+            const targetDays = Math.max(1, Number(targetDaysOverride ?? (typeof appState !== 'undefined' ? appState.targetRvDays : 14)) || 14);
+            const totalRaw = [];
+            for (let i = 0; i < statesArr.length - 1; i++) {
+                const s1 = statesArr[i], s2 = statesArr[i + 1];
+                const est = estLegFromTiles(s1, s2);
+                totalRaw.push({ s1, s2, km: est.km, hours: est.hours });
+            }
+            const sumKm = totalRaw.reduce((a, x) => a + x.km, 0);
+            const sumHrs = totalRaw.reduce((a, x) => a + x.hours, 0);
 
-        // אם המקטע ארוך מ-5.5 שעות – מפצל אותו אוטומטית לימי נהיגה של עד 5.5 שעות
-        const daysNeeded = Math.max(1, Math.ceil(est.hours / MAX_HOURS_PER_DAY));
-        const kmPerDay = Math.round(est.km / daysNeeded);
-        const hrsPerDay = Math.round((est.hours / daysNeeded) * 10) / 10;
+            const avgHrs = sumHrs / targetDays;
+            const avgKm = sumKm / targetDays;
+            const legs = [];
+            let day = 5;
 
-        for (let d = 1; d <= daysNeeded; d++) {
-            const labelFrom = daysNeeded === 1 ? fromCity : (d === 1 ? fromCity : `עצירת ביניים (${s1}→${s2})`);
-            const labelTo = daysNeeded === 1 ? toCity : (d === daysNeeded ? toCity : `עצירת ביניים (${s1}→${s2})`);
-            legs.push({
-                id: `leg-${i}-${d}-${s1}-${s2}`,
-                day,
-                from: labelFrom,
-                to: labelTo,
-                states: [s1, s2],
-                km: kmPerDay,
-                mi: Math.round(kmPerDay * 0.621),
-                hours: hrsPerDay,
-                park: d === daysNeeded ? `${s2} KOA / חניון RV` : `חניון לילה בדרך ל-${s2}`,
-                completed: false
-            });
-            day += 1;
+            for (let d = 0; d < targetDays; d++) {
+                const ratio = d / targetDays;
+                const segIdx = Math.min(totalRaw.length - 1, Math.floor(ratio * totalRaw.length));
+                const nextSegIdx = Math.min(totalRaw.length - 1, Math.floor(((d + 1) / targetDays) * totalRaw.length));
+                const seg = totalRaw[segIdx];
+                const sFrom = d === 0 ? statesArr[0] : seg.s1;
+                const sTo = d === targetDays - 1 ? statesArr[statesArr.length - 1] : totalRaw[nextSegIdx].s2;
+
+                const variance = (d % 3 === 1) ? 0.4 : (d % 3 === 2 ? -0.3 : -0.1);
+                const hrs = Math.max(2.0, Math.round((avgHrs + variance) * 10) / 10);
+                const km = Math.max(150, Math.round(avgKm * (hrs / Math.max(0.1, avgHrs))));
+
+                legs.push({
+                    id: `leg-d${d + 1}-${sFrom}-${sTo}`,
+                    day: day++,
+                    from: d === 0 ? (STATE_HUBS[sFrom]?.city || sFrom) : `${STATE_HUBS[sFrom]?.city?.split(',')[0] || sFrom} (יום ${d + 1})`,
+                    to: d === targetDays - 1 ? (STATE_HUBS[sTo]?.city || sTo) : `${STATE_HUBS[sTo]?.city?.split(',')[0] || sTo}`,
+                    states: sFrom === sTo ? [sFrom] : [sFrom, sTo],
+                    km,
+                    mi: Math.round(km * 0.621),
+                    hours: hrs,
+                    park: d === targetDays - 1 ? `חניון סיום RV – ${sTo}` : `RV Park – ${sTo}`,
+                    completed: false
+                });
+            }
+            return legs;
         }
-    }
-    return legs;
-}
+
+        function applyTargetDrivingDays() {
+            const val = parseInt(document.getElementById('target-rv-days-input').value, 10);
+            if (!val || val < 5 || val > 30) { showToast('בחר מספר בין 5 ל-30 ימים', false); return; }
+            appState.targetRvDays = val;
+            draftDirty = true;
+            renderInfographicMap();
+            renderSandboxUI();
+            showToast(`הטיוטה חושבה מחדש ל-${val} ימי נהיגה!`);
+        }
 
         const DEFAULT_STATE = {
             theme: 'dark',
+            targetRvDays: 14,
             currency: 'USD',
             exchangeRate: 3.50,
             routeName: 'מסלול מרכזי קלאסי',
             routeStates: [...ROUTE_PRESETS.center],
-            routeLegs: buildLegsFromStates(ROUTE_PRESETS.center),
+            routeLegs: buildLegsFromStates(ROUTE_PRESETS.center, 14),
             selectedStateCode: 'UT',
             advisorMessages: [{ role: 'ai', text: 'היי עידו! אני מכיר את המסלול העדכני שלכם ואת העדפות האוכל. במה אוכל לעזור?' }],
             logisticsChecklist: [
@@ -529,7 +549,7 @@
                 { id: 'b-flights', category: 'טיסות וביטוחים', name: 'טיסות Multi-City + ביטוחים', notes: '4 נפשות', usd: 6750 },
                 { id: 'b-rv', category: 'קרוואן ונסיעה', name: 'השכרת RV Class C (One-Way)', notes: '14 לילות בסיס', usd: 5300 },
                 { id: 'b-fuel', category: 'קרוואן ונסיעה', name: 'דלק לקרוואן (אוטומטי)', notes: 'מחושב לפי ק"מ במסלול', usd: 1470 },
-                { id: 'b-parks', category: 'קרוואן ונסיעה', name: 'חניוני RV מוסדרים (אוטומטי)', notes: 'מחושב לפי לילות/מקטעים', usd: 1150 },
+                { id: 'b-parks', category: 'קרוואן ונסיעה', name: 'חניוני RV מוסדרים (אוטומטי)', notes: 'מחושב לפי לילות/מקטעים', usd: 1330 },
                 { id: 'b-hotels', category: 'מערב', name: 'SUV שכור + מלונות LA ווגאס', notes: '5 לילות', usd: 2630 },
                 { id: 'b-la28', category: 'אולימפיאדה', name: '2 משחקי כדורסל + אטרקציות', notes: 'Intuit Dome + Sphere', usd: 4350 },
                 { id: 'b-food', category: 'כלכלה', name: 'אוכל, סופרים ומסעדות', notes: '23 ימים', usd: 2750 },
@@ -551,8 +571,8 @@
             const km = legs.reduce((a, l) => a + (Number(l.km) || 0), 0);
             const mi = Math.round(km * 0.621);
             const hrs = Math.round(legs.reduce((a, l) => a + (Number(l.hours) || 0), 0) * 10) / 10;
-            const fuelUsd = Math.round(km * 0.30);     // ~$0.30/km for Class C RV
-            const parksUsd = Math.max(4, legs.length) * 95; // ~$95/night RV park
+            const fuelUsd = Math.round(km * 0.30);
+            const parksUsd = Math.max(4, legs.length) * 95;
             return { km, mi, hrs, fuelUsd, parksUsd, stops: legs.length + 1 };
         }
 
@@ -603,7 +623,35 @@
 
             const totalUsd = appState.budgetItems.reduce((a, i) => a + (Number(i.usd) || 0), 0);
             document.getElementById('kpi-budget-total').textContent = formatMoney(totalUsd);
-            document.getElementById('dashboard-hero-desc').textContent = `23 ימים במסלול "${appState.routeName}": ${appState.routeStates.length} מדינות, ${tot.km.toLocaleString()} ק"מ, ${tot.hrs} שעות נהיגה + אולימפיאדת LA28 ולאס וגאס.`;
+
+            const hrsArr = appState.routeLegs.map(l => Number(l.hours) || 0);
+            const minH = hrsArr.length ? Math.min(...hrsArr) : 0;
+            const maxH = hrsArr.length ? Math.max(...hrsArr) : 0;
+            const avgH = hrsArr.length ? hrsArr.reduce((a, b) => a + b, 0) / hrsArr.length : 0;
+            const over5 = hrsArr.filter(h => h > 5.05).length;
+
+            document.getElementById('kpi-day-min').textContent = `${minH.toFixed(1)} ש'`;
+            document.getElementById('kpi-day-avg').textContent = `${avgH.toFixed(1)} ש'`;
+            document.getElementById('kpi-day-max').textContent = `${maxH.toFixed(1)} ש'`;
+
+            const warnEl = document.getElementById('kpi-6h-warning');
+            if (warnEl) {
+                warnEl.textContent = `ימים מעל 5 ש' (יעד 6 ש'): ${over5} / 3 מותר`;
+                warnEl.className = `text-[11px] font-bold mt-2 ${over5 > 3 || maxH > 6.2 ? 'text-red-400' : 'text-emerald-400'}`;
+            }
+
+            const rvDays = appState.routeLegs.length;
+            const elParks = document.getElementById('kpi-rv-parks');
+            if (elParks) elParks.textContent = rvDays;
+            const elRvDays = document.getElementById('kpi-rv-days');
+            if (elRvDays) elRvDays.textContent = `${rvDays} ימים`;
+            const elTripDays = document.getElementById('kpi-trip-days');
+            if (elTripDays) elTripDays.textContent = `${rvDays + 9} ימים`;
+
+            const targetInput = document.getElementById('target-rv-days-input');
+            if (targetInput && document.activeElement !== targetInput) targetInput.value = appState.targetRvDays || rvDays;
+
+            document.getElementById('dashboard-hero-desc').textContent = `${rvDays + 9} ימים במסלול "${appState.routeName}": ${rvDays} ימי נהיגת RV, ${appState.routeStates.length} מדינות, ${tot.km.toLocaleString()} ק"מ ו-${tot.hrs} שעות נהיגה + LA28 ולאס וגאס.`;
         }
 
         // ==================== SANDBOX & MAP ====================
@@ -616,7 +664,7 @@
             if (!draftStates) draftStates = [...appState.routeStates];
             return draftStates;
         }
-        function getDraftLegs() { return buildLegsFromStates(getDraftStates()); }
+        function getDraftLegs() { return buildLegsFromStates(getDraftStates(), appState.targetRvDays); }
 
         function initSandboxDropdowns() {
             const addSel = document.getElementById('sandbox-add-state');
@@ -677,7 +725,7 @@
             const st = getDraftStates();
             if (st.length <= 2) return;
             const start = st[0], end = st[st.length - 1];
-            const mid = st.slice(1, -1).sort((a, b) => (US_TILES[b]?.[1] || 0) - (US_TILES[a]?.[1] || 0)); // East -> West
+            const mid = st.slice(1, -1).sort((a, b) => (US_TILES[b]?.[1] || 0) - (US_TILES[a]?.[1] || 0));
             draftStates = [start, ...mid, end];
             draftDirty = true;
             renderInfographicMap(); renderSandboxUI();
@@ -692,9 +740,10 @@
             list.innerHTML = '';
             const legs = getDraftLegs();
             legs.forEach((l, i) => {
+                const s0 = l.states[0], s1 = l.states[1] || s0;
                 list.innerHTML += `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 flex items-center justify-between gap-2">
-                    <div class="truncate"><span class="font-black text-hoops">${i + 1}.</span> <b>${l.states[0]}</b> → <b class="text-white">${l.states[1]}</b><span class="block text-[10px] text-slate-400">${l.km} ק"מ • ${l.hours} ש'</span></div>
-                    <button onclick="removeStateFromDraft(${i + 1})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500 hover:text-white"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                    <div class="truncate"><span class="font-black text-hoops">${i + 1}.</span> <b>${s0}</b> → <b class="text-white">${s1}</b><span class="block text-[10px] text-slate-400">${l.km} ק"מ • ${l.hours} ש'</span></div>
+                    <button onclick="removeStateFromDraft(${Math.min(i + 1, getDraftStates().length - 1)})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500 hover:text-white"><i class="fa-solid fa-trash text-[10px]"></i></button>
                 </div>`;
             });
 
@@ -731,7 +780,6 @@
             appState.routeLegs = getDraftLegs();
             appState.routeName = draftName || 'מסלול מותאם אישית';
 
-            // Auto-update Budget Fuel & Parks!
             const tot = calcRouteTotals(appState.routeLegs);
             const fuel = appState.budgetItems.find(i => i.id === 'b-fuel');
             if (fuel) { fuel.usd = tot.fuelUsd; fuel.notes = `~${tot.mi.toLocaleString()} מייל (${tot.km.toLocaleString()} ק"מ)`; }
@@ -757,7 +805,7 @@
             let cKm = 0, cHr = 0;
             legs.forEach(l => {
                 cKm += l.km; cHr += l.hours;
-                const st = l.states[1];
+                const st = l.states[1] || l.states[0];
                 stops.push({ city: l.to, state: st, xy: getTileCenter(st), legKm: l.km, totalKm: cKm, legHrs: l.hours, totalHrs: Math.round(cHr * 10) / 10 });
             });
             return stops;
@@ -874,7 +922,7 @@
             const ic = document.getElementById('itinerary-days-container'); ic.innerHTML = '';
             appState.routeLegs.forEach((l, i) => {
                 ic.innerHTML += `<div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 text-xs sm:text-sm">
-                    <span class="px-2 py-0.5 rounded bg-hoops text-white font-bold ml-2">מקטע ${i + 1}</span>
+                    <span class="px-2 py-0.5 rounded bg-hoops text-white font-bold ml-2">יום ${i + 1}</span>
                     <b>${l.from}</b> → <b>${l.to}</b> <span class="text-slate-400 mr-2">(${l.km} ק"מ • ${l.hours} ש' נהיגה)</span>
                 </div>`;
             });
@@ -922,7 +970,7 @@
         }
         function updateExchangeRate(v) { if (parseFloat(v) > 0) { appState.exchangeRate = parseFloat(v); saveState(); renderBudget(); } }
 
-        // ==================== GEMINI API (Fixed Model + Real Error Display) ====================
+        // ==================== GEMINI API ====================
         function changeApiKey() {
             const k = prompt('הכנס מפתח Gemini API חדש:');
             if (k && k.trim()) { localStorage.setItem('gemini_api_key', k.trim()); showToast('מפתח API נשמר!'); }
